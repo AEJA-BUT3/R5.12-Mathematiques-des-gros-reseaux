@@ -61,13 +61,65 @@
 <a id="s1-1"></a>
 ### 1.1 Définition des grands réseaux
 
+Un réseau est un ensemble d'éléments reliés entre eux. En mathématiques, il est généralement représenté par un graphe :
+
+\[
+G=(V,E)
+\]
+
+où :
+
+- \(V\) représente l'ensemble des sommets (ou nœuds) ;
+- \(E\) représente l'ensemble des arêtes (ou liens) reliant ces sommets.
+
+Un grand réseau est un réseau qui contient un nombre important de sommets et de connexions. Sa taille peut atteindre plusieurs milliers, millions, voire milliards de sommets.
+
+Contrairement aux petits graphes, les grands réseaux présentent des structures complexes. Ils peuvent contenir des sommets très connectés, des groupes de sommets fortement liés entre eux et des chemins reliant différentes parties du réseau.
+
+L'étude mathématique de ces réseaux permet de comprendre leur organisation, leur évolution et les relations entre leurs différents éléments.
+
 <a id="s1-2"></a>
 ### 1.2 Applications aux réseaux sociaux
+
+Les réseaux sociaux constituent un exemple concret de grands réseaux.
+
+Dans ce type de réseau :
+
+- Chaque utilisateur est représenté par un sommet.
+- Une relation entre deux utilisateurs est représentée par une arête.
+- Le nombre de relations d'un utilisateur correspond à son degré.
+
+Par exemple, sur une plateforme comme Facebook, deux utilisateurs peuvent être reliés s'ils sont amis. Sur un réseau comme X, une arête peut représenter une relation d'abonnement.
+
+L'analyse de ces réseaux permet notamment de :
+
+- Identifier les utilisateurs les plus influents ou les plus connectés.
+- Comprendre comment les informations et les publications se propagent.
+- Détecter des groupes d'utilisateurs partageant des intérêts communs.
+- Étudier les relations entre différentes communautés.
+- Analyser la structure et l'évolution du réseau.
+
+Ces applications ne se limitent pas aux réseaux sociaux. Les mêmes méthodes peuvent également être utilisées dans les réseaux informatiques, les réseaux biologiques ou les réseaux de transport.
 
 <a id="s1-3"></a>
 ### 1.3 Objectifs du projet
 
-[↑ Retour au sommaire](#top)
+L'objectif principal de ce projet est d'étudier les propriétés mathématiques des grands réseaux et de comprendre comment les modéliser et les analyser à l'aide d'outils informatiques.
+
+Plus précisément, notre travail s'organise autour de plusieurs objectifs :
+
+1. **Comprendre les fondements mathématiques des réseaux :** présenter la théorie des graphes, les sommets, les arêtes, les degrés et la distribution des connexions.
+
+2. **Étudier le modèle de Barabási-Albert :** comprendre comment un réseau peut se développer grâce au mécanisme d'attachement préférentiel et pourquoi ce modèle produit une distribution des degrés en loi de puissance.
+
+3. **Comprendre la détection de communautés :** étudier la modularité de Newman et expliquer comment l'algorithme de Louvain permet d'identifier des groupes de sommets fortement connectés.
+
+4. **Utiliser des outils informatiques :** comparer plusieurs bibliothèques Python adaptées à la manipulation et à l'analyse des graphes.
+
+5. **Réaliser des expérimentations :** générer des réseaux artificiels, analyser leurs propriétés et appliquer les méthodes étudiées à un réseau réel.
+
+À travers ces différentes étapes, nous cherchons à faire le lien entre les notions mathématiques et leur application pratique à l'analyse des grands réseaux.
+
 
 ---
 
@@ -86,8 +138,6 @@
 <a id="s2-4"></a>
 ### 2.4 Attachement préférentiel
 
-[↑ Retour au sommaire](#top)
-
 ---
 
 <a id="s3"></a>
@@ -102,8 +152,6 @@
 <a id="s3-3"></a>
 ### 3.3 Démonstration de la distribution en loi de puissance
 
-[↑ Retour au sommaire](#top)
-
 ---
 
 <a id="s4"></a>
@@ -112,19 +160,163 @@
 <a id="s4-1"></a>
 ### 4.1 Définition d'une communauté
 
+Dans un grand réseau, une communauté est un groupe de sommets qui sont fortement connectés entre eux, mais qui possèdent relativement peu de connexions avec les sommets appartenant aux autres groupes.
+
+Par exemple, dans un réseau social, une communauté peut représenter un groupe d'amis, des personnes partageant les mêmes centres d'intérêt ou des utilisateurs appartenant au même environnement professionnel.
+
+La détection de communautés consiste donc à diviser un réseau en plusieurs groupes de sommets afin de mettre en évidence sa structure interne.
+
+Une bonne partition doit généralement respecter deux propriétés :
+
+- Les sommets d'une même communauté doivent avoir de nombreuses connexions entre eux.
+- Les connexions entre différentes communautés doivent être relativement moins nombreuses.
+
+Il est important de noter qu'une communauté n'est pas nécessairement isolée des autres. Elle peut posséder des connexions avec plusieurs groupes voisins, mais ses connexions internes restent généralement plus importantes.
+
 <a id="s4-2"></a>
 ### 4.2 Modularité de Newman
+
+Pour évaluer la qualité d'une division d'un réseau en communautés, on utilise notamment la modularité de Newman, notée \(Q\).
+
+La modularité mesure si les sommets d'une même communauté sont davantage connectés entre eux que ce que l'on pourrait attendre dans un réseau aléatoire de référence conservant les degrés des sommets.
+
+Sa formule est :
+
+\[
+Q=\frac{1}{2M}\sum_{i,j}
+\left(A_{ij}-\frac{k_i k_j}{2M}\right)
+\delta(c_i,c_j)
+\]
+
+Où :
+
+- \(M\) représente le nombre total d'arêtes du réseau.
+- \(A_{ij}\) est un élément de la matrice d'adjacence : il vaut 1 si les sommets \(i\) et \(j\) sont reliés, et 0 sinon.
+- \(k_i\) et \(k_j\) représentent les degrés des sommets \(i\) et \(j\).
+- \(c_i\) et \(c_j\) indiquent les communautés auxquelles appartiennent les sommets.
+- \(\delta(c_i,c_j)\) vaut 1 si les deux sommets appartiennent à la même communauté, et 0 dans le cas contraire.
+
+Le terme :
+
+\[
+\frac{k_i k_j}{2M}
+\]
+
+représente le nombre attendu de connexions entre deux sommets dans un modèle de réseau aléatoire de référence.
+
+La modularité compare donc le nombre réel de connexions internes aux communautés avec le nombre de connexions attendu dans ce modèle de référence.
+
+**Interprétation de la modularité :**
+
+- Une valeur élevée de \(Q\) indique généralement une structure communautaire bien marquée.
+- Une valeur proche de 0 indique que la partition ne présente pas une structure communautaire beaucoup plus forte que celle attendue dans le modèle de référence.
+- Une valeur négative indique que les connexions internes sont moins nombreuses que prévu.
+
+En pratique, la modularité est souvent utilisée pour comparer différentes partitions d'un même réseau.
 
 <a id="s4-3"></a>
 ### 4.3 Fonction objectif
 
+La détection de communautés peut être considérée comme un problème d'optimisation.
+
+L'objectif est de trouver une partition du réseau qui maximise la modularité de Newman.
+
+La fonction objectif s'écrit :
+
+\[
+\boxed{\max Q}
+\]
+
+Cela signifie que l'algorithme cherche à répartir les sommets en communautés de manière à maximiser la différence entre les connexions internes observées et celles attendues dans un réseau aléatoire de référence.
+
+Cependant, trouver la partition qui maximise exactement la modularité est un problème difficile pour les grands réseaux, car le nombre de partitions possibles augmente très rapidement avec le nombre de sommets.
+
+Il est donc nécessaire d'utiliser des algorithmes d'optimisation efficaces.
+
+L'algorithme de Louvain est une méthode heuristique qui permet de trouver rapidement une partition présentant une modularité élevée, même sur des réseaux de grande taille.
+
+Il ne garantit pas nécessairement de trouver la solution mathématiquement optimale, mais il fournit généralement de bons résultats en pratique.
+
 <a id="s4-4"></a>
 ### 4.4 Algorithme de Louvain
+
+L'algorithme de Louvain est une méthode de détection de communautés proposée par Vincent Blondel et ses collaborateurs en 2008.
+
+Son objectif est d'optimiser la modularité d'un réseau de manière rapide et efficace. Il est particulièrement adapté aux grands réseaux, car il réduit progressivement leur complexité.
+
+L'algorithme fonctionne principalement en deux phases, qui sont répétées jusqu'à ce que l'amélioration de la modularité devienne négligeable.
+
+**Phase 1 : Optimisation locale**
+
+Au début, chaque sommet constitue sa propre communauté.
+
+L'algorithme examine ensuite les sommets les uns après les autres et essaie de déplacer chaque sommet vers la communauté de l'un de ses voisins.
+
+Pour chaque déplacement, il calcule la variation de modularité :
+
+\[
+\Delta Q = Q_{\text{après}}-Q_{\text{avant}}
+\]
+
+Si le déplacement entraîne une augmentation de la modularité, il est accepté. Dans le cas contraire, le sommet conserve son ancienne communauté.
+
+Ce processus est répété jusqu'à ce qu'aucun déplacement local ne permette d'améliorer davantage la modularité.
+
+**Phase 2 : Agrégation du réseau**
+
+Une fois la première phase terminée, chaque communauté est remplacée par un seul sommet, appelé super-sommet.
+
+Les connexions entre deux communautés deviennent des arêtes entre les super-sommets correspondants.
+
+Les connexions internes à une communauté sont représentées par des boucles sur son super-sommet.
+
+Le réseau obtenu est donc plus petit et plus simple que le réseau initial.
+
+L'algorithme recommence ensuite la première phase sur ce nouveau réseau.
+
+**Répétition du processus**
+
+Les deux phases sont répétées jusqu'à ce que la modularité ne puisse plus être améliorée de manière significative.
+
+À la fin, chaque sommet du réseau initial possède une appartenance à une communauté détectée par l'algorithme.
+
+**Principaux avantages de Louvain :**
+
+- Il est rapide et efficace sur les grands réseaux.
+- Il ne nécessite pas de connaître à l'avance le nombre de communautés.
+- Il permet d'identifier automatiquement des structures communautaires.
+- Il optimise directement la modularité de Newman.
+
+Cependant, Louvain présente également certaines limites. Il ne garantit pas de trouver la partition optimale et ses résultats peuvent varier selon l'ordre dans lequel les sommets sont examinés. De plus, la modularité possède une limite de résolution qui peut empêcher la détection de certaines petites communautés.
 
 <a id="s4-5"></a>
 ### 4.5 Exemple concret
 
-[↑ Retour au sommaire](#top)
+Pour illustrer la détection de communautés, nous pouvons utiliser le réseau social du club de karaté de Zachary, connu sous le nom de *Zachary's Karate Club*.
+
+Ce réseau est un exemple classique en théorie des graphes et en analyse des réseaux sociaux.
+
+Il représente les relations sociales entre les membres d'un club de karaté universitaire observées par Wayne Zachary dans les années 1970.
+
+Le réseau contient :
+
+- **34 sommets :** chaque sommet représente un membre du club.
+- **78 arêtes :** chaque arête représente une relation entre deux membres.
+
+À la suite d'un conflit entre deux personnes responsables du club, le groupe s'est finalement divisé en deux camps distincts, associés respectivement à l'instructeur Mr. Hi et à l'administrateur Officer.
+
+Ce réseau est particulièrement intéressant, car il permet de comparer les communautés détectées par un algorithme avec une division historique réellement observée.
+
+En appliquant l'algorithme de Louvain, nous pouvons identifier automatiquement des groupes de membres fortement connectés entre eux.
+
+Nous pouvons ensuite comparer les communautés obtenues avec les deux groupes historiques.
+
+Cette expérience permet de vérifier si la structure mathématique du réseau reflète effectivement les relations sociales observées.
+
+Il faut toutefois distinguer les communautés calculées par Louvain des deux groupes historiques : l'algorithme ne connaît pas à l'avance cette division et ne garantit pas de retrouver exactement les deux camps.
+
+Les résultats numériques, notamment le nombre de communautés détectées et la valeur de modularité obtenue, seront présentés dans la partie expérimentale du projet.
+
 
 ---
 
@@ -146,8 +338,6 @@
 <a id="s5-5"></a>
 ### 5.5 Gephi
 
-[↑ Retour au sommaire](#top)
-
 ---
 
 <a id="s6"></a>
@@ -165,8 +355,6 @@
 <a id="s6-4"></a>
 ### 6.4 Détection des communautés avec Louvain
 
-[↑ Retour au sommaire](#top)
-
 ---
 
 <a id="s7"></a>
@@ -181,18 +369,13 @@
 <a id="s7-3"></a>
 ### 7.3 Limites des méthodes
 
-[↑ Retour au sommaire](#top)
-
 ---
 
 <a id="s8"></a>
 ## 8. Conclusion
-
-[↑ Retour au sommaire](#top)
 
 ---
 
 <a id="s9"></a>
 ## 9. Bibliographie
 
-[↑ Retour au sommaire](#top)
