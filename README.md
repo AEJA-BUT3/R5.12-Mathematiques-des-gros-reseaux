@@ -1,1 +1,1 @@
-# R5.12-Math-matiques-des-gros-reseaux
+# R5.12-Mathematiques-des-gros-reseaux
