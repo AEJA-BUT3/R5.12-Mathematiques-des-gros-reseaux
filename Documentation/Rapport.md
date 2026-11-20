@@ -14,15 +14,13 @@
 - [1.3 Objectifs du projet](#s1-3)
 
 **[2. Fondements mathématiques](#s2)**
-- [2.1 Théorie des graphes](#s2-1)
-- [2.2 Sommets, arêtes et degrés](#s2-2)
-- [2.3 Distribution en loi de puissance](#s2-3)
-- [2.4 Attachement préférentiel](#s2-4)
+- [2.1 Vocabulaire des graphes](#s2-1)
+- [2.2 Loi de puissance](#s2-2)
+- [2.3 Attachement préférentiel](#s2-3)
 
-**[3. Modèle de Barabási-Albert](#s3)**
-- [3.1 Principe de construction](#s3-1)
-- [3.2 Développement mathématique](#s3-2)
-- [3.3 Démonstration de la distribution en loi de puissance](#s3-3)
+**[3. Le modèle de Barabási–Albert](#s3)**
+- [3.1 Comment on construit le réseau](#s3-1)
+- [3.2 Démonstration de la loi de puissance](#s3-2)
 
 **[4. Détection de communautés](#s4)**
 - [4.1 Définition d'une communauté](#s4-1)
@@ -136,7 +134,7 @@ Plus précisément, notre travail s'organise autour de plusieurs objectifs :
 
   Le degré moyen est donc ⟨k⟩ = 2m/n.
 - La **distribution des degrés** P(k) est la proportion de sommets qui ont exactement k amis.
-- 
+  
 <a id="s2-2"></a>
 ### 2.2 Loi de puissance
 
