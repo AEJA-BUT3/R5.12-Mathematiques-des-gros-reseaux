@@ -124,19 +124,32 @@ Plus précisément, notre travail s'organise autour de plusieurs objectifs :
 ---
 
 <a id="s2"></a>
-## 2. Fondements mathématiques
-
+## 2 Fondements mathématiques
 <a id="s2-1"></a>
-### 2.1 Théorie des graphes
+### 2.1 Vocabulaire des graphes
 
+- **n** : nombre de sommets ; **m** : nombre d'arêtes.
+- Le **degré** kᵢ d'un sommet i est le nombre d'arêtes qui y touchent (son nombre d'amis).
+- **Formule des poignées de mains** : si on additionne tous les degrés, chaque arête est comptée deux fois (une fois par extrémité), donc
+
+  **Σᵢ kᵢ = 2m**
+
+  Le degré moyen est donc ⟨k⟩ = 2m/n.
+- La **distribution des degrés** P(k) est la proportion de sommets qui ont exactement k amis.
+- 
 <a id="s2-2"></a>
-### 2.2 Sommets, arêtes et degrés
+### 2.2 Loi de puissance
+
+Une grandeur suit une **loi de puissance** si P(k) est proportionnel à k⁻ᵞ (γ est un nombre positif, l'exposant). Comparons avec la taille des personnes : presque tout le monde mesure entre 1,5 m et 2 m, aucune personne ne mesure 20 m. Pour les degrés d'un réseau social, c'est tout l'inverse : une personne peut avoir 1 000 fois plus d'amis que la moyenne.
+
+**Astuce pour la reconnaître** : si P(k) = C·k⁻ᵞ alors ln P(k) = ln C − γ·ln k. Sur un graphique avec des axes logarithmiques (« log–log »), on obtient donc une **droite de pente −γ**.
+
+**Exemple concret de notre simulation** : pour un graphe aléatoire « classique » (Erdős–Rényi) avec 6 amis en moyenne, le plus gros degré observé est 18 ; dans un graphe de type Barabási–Albert avec le même degré moyen, il dépasse 1 000.
 
 <a id="s2-3"></a>
-### 2.3 Distribution en loi de puissance
+### 2.3 Attachement préférentiel
 
-<a id="s2-4"></a>
-### 2.4 Attachement préférentiel
+Quand vous arrivez sur un réseau social, vous suivez plutôt les comptes déjà très suivis : ils sont plus visibles. Plus un compte est populaire, plus il a de chances de le devenir encore plus : « le riche s'enrichit ». C'est l'**attachement préférentiel**.
 
 ---
 
@@ -144,13 +157,69 @@ Plus précisément, notre travail s'organise autour de plusieurs objectifs :
 ## 3. Modèle de Barabási-Albert
 
 <a id="s3-1"></a>
-### 3.1 Principe de construction
+### 3.1 Comment on construit le réseau
+
+On part d'un petit graphe de départ. Ensuite, on répète t = 1, 2, 3, … :
+
+1. **Croissance** : un nouveau sommet arrive.
+2. **Attachement préférentiel** : il crée m arêtes vers des sommets déjà présents. Chaque arête choisit le sommet i avec la probabilité
+
+   **Π(i) = kᵢ / Σⱼ kⱼ = kᵢ / (2mt)**
+
+(Au temps t, il y a environ t sommets et mt arêtes, donc la somme des degrés vaut environ 2mt d'après la formule des poignées de mains.)
+
+**Astuce d'implémentation.** On tient une liste où chaque sommet apparaît autant de fois que son degré. Tirer un élément au hasard dans cette liste revient exactement à choisir i avec la probabilité kᵢ / Σⱼ kⱼ. Un sommet de degré 10 est donc 10 fois plus susceptible d'être tiré qu'un sommet de degré 1.
 
 <a id="s3-2"></a>
-### 3.2 Développement mathématique
+### 3.2 Démonstration de la loi de puissance
 
-<a id="s3-3"></a>
-### 3.3 Démonstration de la distribution en loi de puissance
+**Objectif** : montrer que, dans ce modèle, P(k) est proportionnel à 1/k³. On procède en trois étapes (c'est l'argument de l'article original, dit « du champ moyen » : on raisonne sur des valeurs moyennes).
+
+**Étape 1 : comment grandit le degré d'un sommet.** Soit i un sommet arrivé au temps tᵢ (il a alors m arêtes : kᵢ(tᵢ) = m). À chaque pas de temps, m nouvelles arêtes sont créées et chacune choisit i avec la probabilité kᵢ/(2mt). Le degré de i augmente donc en moyenne de
+
+m × kᵢ/(2mt) = kᵢ/(2t)
+
+par pas de temps. En termes de vitesse de croissance :
+
+**dkᵢ/dt = kᵢ / (2t)**
+
+**Étape 2 : résoudre.** Je vous donne la solution et on la vérifie en dérivant :
+
+**kᵢ(t) = m·√(t/tᵢ)**  (1)
+
+*Vérification.* On écrit kᵢ(t) = (m/√tᵢ)·t^(1/2). En dérivant :
+
+dkᵢ/dt = (m/√tᵢ)·(1/2)·t^(−1/2) = (1/(2t))·(m·√t/√tᵢ) = kᵢ/(2t) ✓
+
+Et pour t = tᵢ on trouve bien kᵢ = m ✓.
+
+*Interprétation* : tous les sommets grandissent comme √t, mais ceux qui sont arrivés tôt (tᵢ petit) ont une avance énorme. C'est le « premier arrivé, premier servi » : un compte ancien a plus de chances d'être un hub.
+
+**Étape 3 : en déduire la distribution des degrés.** À un instant t fixé, quelle proportion de sommets a un degré supérieur à k ? D'après (1),
+
+kᵢ(t) > k ⇔ m·√(t/tᵢ) > k ⇔ tᵢ < m²t/k²
+
+Les dates d'arrivée tᵢ sont régulièrement réparties entre 1 et t (un sommet par pas de temps) : la proportion de sommets arrivés avant la date x est x/t. Donc
+
+proportion des sommets de degré > k = (m²t/k²)/t = **m²/k²**
+
+Il reste à passer de « proportion au-dessus de k » à « proportion exactement égale à k » : P(k) est la perte de cette quantité quand on avance d'un cran, soit (au signe près) sa dérivée par rapport à k :
+
+**P(k) = | d/dk (m²/k²) | = 2m²/k³**  (k ≥ m)  (2)
+
+C'est bien une loi de puissance avec γ = 3.
+
+> **À retenir.** Le modèle de Barabási–Albert donne P(k) ≈ 2m²/k³ : exposant γ = 3, quel que soit m. Les deux ingrédients (croissance + attachement préférentiel) sont indispensables : sans l'attachement préférentiel (choix au hasard), il n'y a pas de hubs ; sans croissance, on n'obtient pas de loi stable.
+
+**Une formule plus précise (admise).** Un calcul plus fin (équation maîtresse, voir le dossier détaillé) donne la formule exacte
+
+**pₖ = 2m(m+1) / (k(k+1)(k+2))**
+
+qui se comporte comme 2m(m+1)/k³ pour k grand. C'est celle que nous utilisons pour comparer avec la simulation.
+
+**Le plus gros hub.** Il y a environ un sommet sur N de degré supérieur à k_max ; avec la proportion m²/k² ci-dessus on obtient m²/k_max² ≈ 1/N, donc k_max ≈ m·√N. Pour N = 10⁵ et m = 3 : k_max ≈ 949.
+
+**Limites de la démonstration.** C'est un raisonnement « en moyenne » : on a remplacé le degré aléatoire par sa valeur moyenne, et on a négligé le cas où deux arêtes d'un même sommet visent la même cible. Une preuve complète existe (Bollobás et al., 2001) mais elle est plus technique.
 
 ---
 
