@@ -411,16 +411,79 @@ Les résultats numériques, notamment le nombre de communautés détectées et l
 ## 6. Expérimentations
 
 <a id="s6-1"></a>
-### 6.1 Génération d'un réseau de Barabási-Albert (BA)
+### 6.1 Comprendre pas à pas
+
+![La classe](/6.%20Experimentations/experimentations_reseaux/fig0a_classe.png)
+
+*Figure A - Le réseau d'amitiés et le nombre d'amis de chaque élève*
+
+- Un élève est un **sommet**, une amitié est une **arête**, le nombre d'amis est le **degré**.
+- **Règle des poignées de main** : il y a 10 traits et la somme des degrés vaut 20. Chaque amitié est comptée deux fois, donc *somme des degrés = 2 × nombre d'arêtes*.
+- **Moyenne ou médiane ?** Prenons 10 comptes Instagram, dont 9 ont entre 45 et 210 abonnés et une célébrité en a 1 000 000. La moyenne est de 100 096 abonnés, la médiane de 107,5. Dans un réseau social, quelques « stars » rendent la moyenne trompeuse.
 
 <a id="s6-2"></a>
-### 6.2 Analyse de la distribution des degrés
+### 6.2 Probabilités et logarithmes
+
+**L'attachement préférentiel est une loterie.** Chaque élève (sommet) reçoit autant de tickets que son degré, et chaque nouvel arrivant tire un ticket pour choisir à qui se relier. On part d'un triangle A, B, C :
+
+| Arrivée | Degrés avant | Probabilité de choisir A | Tirage |
+|---|---|---|---|
+| D | A=2, B=2, C=2 | 2/6 = **1/3** | A |
+| E | A=3, B=2, C=2, D=1 | **3/8** | A |
+| F | A=4, B=2, C=2, D=1, E=1 | **2/5** | D |
+
+Chaque lien gagné augmente les chances d'en gagner un autre : c'est l'effet boule de neige.
+
+**Puissance contre exponentielle.** On compare deux façons de décroître : à k = 50, 2⁻ᵏ ≈ 10⁻¹⁵ alors que k⁻³ = 8·10⁻⁶. 
+On a donc la loi de puissance qui décroît beaucoup plus lentement : elle a une **queue lourde**, et c'est ce qui permet l'existence de hubs.
+
+**Le logarithme transforme une puissance en droite.** Si P(k) = C·k⁻³, alors ln P(k) = ln C − 3 ln k : en échelle **log-log**, on obtient une droite de pente −3.
+
+![Puissance vs exponentielle](/6.%20Experimentations/experimentations_reseaux/fig0b_puissance_vs_expo.png)
+
+*Figure B - Les deux lois se ressemblent en échelle normale mais se séparent nettement en log-log*
 
 <a id="s6-3"></a>
-### 6.3 Étude du réseau Karate Club
+### 6.3 Rassemblement des groupes
+
+On va regarder le réseau **se ranger tout seul**.
+Règle physique simple : chaque arête est un **ressort** qui rapproche ses deux sommets, et tous les sommets se **repoussent** comme des aimants.
+
+On jette les 34 membres au hasard :
+
+![ite1hasard](/6.%20Experimentations/experimentations_reseaux/ite1hasard.png)
+
+*Figure C - Répartition en hasard des groupes (une seule itération)*
+
+![ite40hasard](/6.%20Experimentations/experimentations_reseaux/ite40hasard.png)
+
+*Figure D - Répétition du rangement*
+
+![iteFinale4groups](/6.%20Experimentations/experimentations_reseaux/iteFinale4groups.png)
+
+*Figure E - Comparaison de la réalite avec Louvain*
+
+On voit deux groupes dans la réalité, le groupe de Monsieur 0 et le groupe de Monsieur 33 (qui sont les deux représentants )
+
+Mais pour Louvain, en prenant en compte l'impact des relations on retrouve 4 groupes : les 2 groupes "radicaux" de Monsieur 0 et 33 puis deux autres groupes plus partagés ou même externe au problème.
 
 <a id="s6-4"></a>
-### 6.4 Détection des communautés avec Louvain
+### 6.4 Intérêt de Louvain
+
+![Deux triangles](/6.%20Experimentations/experimentations_reseaux/fig0c_deux_triangles.png)
+*Figure F - Deux triangles reliés par un pont (m = 7 arêtes)*
+
+**Modularité.** Pour chaque communauté c, on note L_c son nombre d'arêtes internes et d_c la somme des degrés de ses sommets :
+
+$$
+Q = \sum_{c}\left[\frac{L_c}{m} - \left(\frac{d_c}{2m}\right)^2\right]
+$$
+
+Maintenant l'avantage de Louvain est dans la possibilité d'affiner un réseau :
+
+![iteFinale2groups](/6.%20Experimentations/experimentations_reseaux/iteFinale2groups.png)
+
+*Figure G - Un groupe plus "gros", un groupe plus "précis"*
 
 ---
 
