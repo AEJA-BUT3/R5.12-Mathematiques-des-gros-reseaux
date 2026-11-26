@@ -428,12 +428,13 @@ Nous avons mesuré les temps de quatre bibliothèques installables avec pip, sur
 
 - Un élève est un **sommet**, une amitié est une **arête**, le nombre d'amis est le **degré**.
 - **Règle des poignées de main** : il y a 10 traits et la somme des degrés vaut 20. Chaque amitié est comptée deux fois, donc *somme des degrés = 2 × nombre d'arêtes*.
-- **Moyenne ou médiane ?** Prenons 10 comptes Instagram, dont 9 ont entre 45 et 210 abonnés et une célébrité en a 1 000 000. La moyenne est de 100 096 abonnés, la médiane de 107,5. Dans un réseau social, quelques « stars » rendent la moyenne trompeuse.
+- **Moyenne ou médiane ?** Prenons 10 personnes, dont 9 ont entre 45 et 210 contacts et une célébrité en a 1 000 000. La moyenne est de 100 096 contacts, la médiane de 107,5.\
+Dans un réseau, quelques "stars" rendent la moyenne trompeuse.
 
 <a id="s6-2"></a>
 ### 6.2 Probabilités et logarithmes
 
-**L'attachement préférentiel est une loterie.** Chaque élève (sommet) reçoit autant de tickets que son degré, et chaque nouvel arrivant tire un ticket pour choisir à qui se relier. On part d'un triangle A, B, C :
+**L'attachement préférentiel est un tirage au sort.** Chaque élève (sommet) reçoit autant de tickets que son degré, et chaque nouvel arrivant tire un ticket pour choisir à qui se relier. On part d'un triangle A, B, C :
 
 | Arrivée | Degrés avant | Probabilité de choisir A | Tirage |
 |---|---|---|---|
@@ -472,7 +473,7 @@ On jette les 34 membres au hasard :
 
 *Figure E - Comparaison de la réalite avec Louvain*
 
-On voit deux groupes dans la réalité, le groupe de Monsieur 0 et le groupe de Monsieur 33 (qui sont les deux représentants )
+On voit deux groupes dans la réalité, le groupe de Monsieur 0 et le groupe de Monsieur 33 (qui sont les deux représentants)
 
 Mais pour Louvain, en prenant en compte l'impact des relations on retrouve 4 groupes : les 2 groupes "radicaux" de Monsieur 0 et 33 puis deux autres groupes plus partagés ou même externe au problème.
 
@@ -480,6 +481,7 @@ Mais pour Louvain, en prenant en compte l'impact des relations on retrouve 4 gro
 ### 6.4 Intérêt de Louvain
 
 ![Deux triangles](/6.%20Experimentations/experimentations_reseaux/fig0c_deux_triangles.png)
+
 *Figure F - Deux triangles reliés par un pont (m = 7 arêtes)*
 
 **Modularité.** Pour chaque communauté c, on note L_c son nombre d'arêtes internes et d_c la somme des degrés de ses sommets :
