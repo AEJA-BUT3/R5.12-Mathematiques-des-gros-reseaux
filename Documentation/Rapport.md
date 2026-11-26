@@ -499,14 +499,19 @@ Maintenant l'avantage de Louvain est dans la possibilité d'affiner un réseau :
 <a id="s7"></a>
 ## 7. Résultats et discussion
 
-<a id="s7-1"></a>
-### 7.1 Analyse des graphiques
+**Ce qui marche.** La simulation confirme la théorie : loi de puissance en $1/k^3$, croissance des degrés en $\sqrt{t}$, plus gros hub de l'ordre de $m\sqrt{N}$ (1 164 observé pour 949 prédit), exposant estimé ≈ 2,9 avec une bonne méthode.
 
-<a id="s7-2"></a>
-### 7.2 Interprétation des résultats
+**Attention aux pièges.**
 
-<a id="s7-3"></a>
-### 7.3 Limites des méthodes
+- **Estimer γ :** une simple droite sur l'histogramme donne un résultat faux (2,06 au lieu de 3).
+- **Un bon score Q ne prouve pas qu'il y a des communautés.** Sur un graphe BA de 5 000 sommets, qui n'a aucune communauté voulue, Louvain trouve 25 communautés avec Q = 0,385 : au-dessus du seuil habituel de 0,3 ! Il faut toujours se demander ce que « au hasard » veut dire.
+- **Optimum ≠ vérité :** sur Zachary, maximiser Q ne retrouve pas exactement la scission réelle.
+- **Variabilité :** Louvain donne 3 ou 4 communautés selon la graine ; on le relance plusieurs fois.
+- **Petites communautés** fusionnées dans les grands graphes (limite de résolution).
+
+**Limites de notre travail.** Nos réseaux réels sont petits (34 et 77 sommets). Nous n'avons pas pu tester un grand réseau social public (par exemple les données Facebook du site SNAP) ; ce serait la suite logique. Les temps sont mesurés une seule fois, et la démonstration est un raisonnement « en moyenne ».
+
+**Limites du modèle BA.** Il impose toujours γ = 3 alors que beaucoup de réseaux réels ont un exposant entre 2 et 3 ; il ne crée aucune communauté ; et il produit peu de « triangles » (les amis de mes amis sont rarement mes amis), contrairement aux vrais réseaux sociaux. Par ailleurs, des chercheurs (Broido & Clauset, 2019) ont montré que peu de réseaux réels suivent strictement une loi de puissance.
 
 ---
 
