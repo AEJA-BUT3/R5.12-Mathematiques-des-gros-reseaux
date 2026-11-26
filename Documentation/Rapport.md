@@ -389,23 +389,32 @@ Les résultats numériques, notamment le nombre de communautés détectées et l
 
 <a id="s5"></a>
 ## 5. Comparaison des bibliothèques Python
+| Outil | Points forts | Points faibles |
+|---|---|---|
+| NetworkX | Très facile à lire et à apprendre ; énormément d'algorithmes ; jeux de données intégrés ; Louvain inclus | Lent sur les grands graphes (écrit en Python) |
+| igraph | Rapide (cœur en C) ; Louvain et Leiden ; générateur BA intégré | Syntaxe un peu moins naturelle |
+| graph-tool | Très rapide (C++), nombreux outils statistiques | Installation difficile |
+| SNAP | Fait pour de très gros graphes ; site avec de nombreux jeux de données | Moins agréable à utiliser en Python |
+| scikit-network | Très rapide pour le clustering (matrices creuses) | Moins d'outils généraux |
+| Gephi | Logiciel avec interface pour voir le graphe (visualisation interactive) | Pas du Python, moins automatisable |
 
-<a id="s5-1"></a>
-### 5.1 NetworkX
+*Tab. 1 : Comparatif qualitatif (graph-tool, SNAP et Gephi : d'après leur documentation, non testés ici).*
 
-<a id="s5-2"></a>
-### 5.2 igraph
+Nous avons mesuré les temps de quatre bibliothèques installables avec pip, sur un graphe BA de 20 000 sommets (génération : 200 000 sommets). Les temps dépendent de l'ordinateur, mais l'ordre de grandeur des écarts est fiable.
 
-<a id="s5-3"></a>
-### 5.3 graph-tool
+| Tâche | Temps (s) | Modularité Q |
+|---|---:|---:|
+| Génération BA : NetworkX | 1,75 | – |
+| Génération BA : igraph | 0,19 | – |
+| Louvain : python-louvain | 14,6 | 0,382 |
+| Louvain : NetworkX | 8,2 | 0,382 |
+| Louvain : igraph | 1,2 | 0,381 |
+| Louvain : scikit-network | 0,21 | 0,384 |
+| Leiden : igraph | 0,07 | 0,408 |
 
-<a id="s5-4"></a>
-### 5.4 SNAP
+*Tab. 2 : Temps mesurés (une seule exécution).*
 
-<a id="s5-5"></a>
-### 5.5 L'outil Gephi
-
----
+**Conclusion :** les résultats de Louvain sont presque identiques d'une bibliothèque à l'autre, mais le temps varie d'un facteur supérieur à 50. Leiden (une version améliorée de Louvain) fait même mieux en qualité. Conseil : NetworkX pour apprendre, igraph ou scikit-network pour les gros graphes, Gephi pour dessiner.
 
 <a id="s6"></a>
 ## 6. Expérimentations
