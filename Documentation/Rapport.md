@@ -34,7 +34,7 @@
 - [5.2 igraph](#s5-2)
 - [5.3 graph-tool](#s5-3)
 - [5.4 SNAP](#s5-4)
-- [5.5 L'outils Gephi](#s5-5)
+- [5.5 L'outil Gephi](#s5-5)
 
 **[6. Expérimentations](#s6)**
 - [6.1 Génération d'un réseau de Barabási-Albert (BA)](#s6-1)
@@ -403,7 +403,7 @@ Les résultats numériques, notamment le nombre de communautés détectées et l
 ### 5.4 SNAP
 
 <a id="s5-5"></a>
-### 5.5 L'outils Gephi
+### 5.5 L'outil Gephi
 
 ---
 
