@@ -1,0 +1,280 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<gexf xmlns="http://gexf.net/1.3" xmlns:viz="http://gexf.net/1.3/viz" version="1.3">
+<meta><creator>Claude</creator><description>BUT3 Informatique - groupes 1A et 1B avec le professeur Boulle Remi</description></meta>
+<graph defaultedgetype="undirected" mode="static">
+<attributes class="node"><attribute id="nom" title="nom" type="string"/><attribute id="prenom" title="prenom" type="string"/><attribute id="role" title="role" type="string"/><attribute id="formation" title="formation" type="string"/><attribute id="annee" title="annee" type="integer"/><attribute id="groupe" title="groupe" type="string"/><attribute id="professeur" title="professeur" type="string"/></attributes>
+<attributes class="edge"><attribute id="type" title="type" type="string"/></attributes>
+<nodes>
+<node id="E01" label="Eliot AUSSEL"><attvalues><attvalue for="nom" value="AUSSEL"/><attvalue for="prenom" value="Eliot"/><attvalue for="role" value="etudiant"/><attvalue for="formation" value="BUT Informatique"/><attvalue for="annee" value="3"/><attvalue for="groupe" value="1A"/><attvalue for="professeur" value="Boulle Remi"/></attvalues><viz:color r="231" g="76" b="60"/><viz:size value="10"/></node>
+<node id="E02" label="Louis BONARD"><attvalues><attvalue for="nom" value="BONARD"/><attvalue for="prenom" value="Louis"/><attvalue for="role" value="etudiant"/><attvalue for="formation" value="BUT Informatique"/><attvalue for="annee" value="3"/><attvalue for="groupe" value="1A"/><attvalue for="professeur" value="Boulle Remi"/></attvalues><viz:color r="231" g="76" b="60"/><viz:size value="10"/></node>
+<node id="E03" label="Mathis DEJEAN"><attvalues><attvalue for="nom" value="DEJEAN"/><attvalue for="prenom" value="Mathis"/><attvalue for="role" value="etudiant"/><attvalue for="formation" value="BUT Informatique"/><attvalue for="annee" value="3"/><attvalue for="groupe" value="1A"/><attvalue for="professeur" value="Boulle Remi"/></attvalues><viz:color r="231" g="76" b="60"/><viz:size value="10"/></node>
+<node id="E04" label="Hugo DRAPIED"><attvalues><attvalue for="nom" value="DRAPIED"/><attvalue for="prenom" value="Hugo"/><attvalue for="role" value="etudiant"/><attvalue for="formation" value="BUT Informatique"/><attvalue for="annee" value="3"/><attvalue for="groupe" value="1A"/><attvalue for="professeur" value="Boulle Remi"/></attvalues><viz:color r="231" g="76" b="60"/><viz:size value="10"/></node>
+<node id="E05" label="Alexy DURAND"><attvalues><attvalue for="nom" value="DURAND"/><attvalue for="prenom" value="Alexy"/><attvalue for="role" value="etudiant"/><attvalue for="formation" value="BUT Informatique"/><attvalue for="annee" value="3"/><attvalue for="groupe" value="1A"/><attvalue for="professeur" value="Boulle Remi"/></attvalues><viz:color r="231" g="76" b="60"/><viz:size value="10"/></node>
+<node id="E06" label="Sara FELLAH"><attvalues><attvalue for="nom" value="FELLAH"/><attvalue for="prenom" value="Sara"/><attvalue for="role" value="etudiant"/><attvalue for="formation" value="BUT Informatique"/><attvalue for="annee" value="3"/><attvalue for="groupe" value="1A"/><attvalue for="professeur" value="Boulle Remi"/></attvalues><viz:color r="231" g="76" b="60"/><viz:size value="10"/></node>
+<node id="E07" label="Mathias GARAIOS"><attvalues><attvalue for="nom" value="GARAIOS"/><attvalue for="prenom" value="Mathias"/><attvalue for="role" value="etudiant"/><attvalue for="formation" value="BUT Informatique"/><attvalue for="annee" value="3"/><attvalue for="groupe" value="1A"/><attvalue for="professeur" value="Boulle Remi"/></attvalues><viz:color r="231" g="76" b="60"/><viz:size value="10"/></node>
+<node id="E08" label="Killiane KAFE"><attvalues><attvalue for="nom" value="KAFE"/><attvalue for="prenom" value="Killiane"/><attvalue for="role" value="etudiant"/><attvalue for="formation" value="BUT Informatique"/><attvalue for="annee" value="3"/><attvalue for="groupe" value="1A"/><attvalue for="professeur" value="Boulle Remi"/></attvalues><viz:color r="231" g="76" b="60"/><viz:size value="10"/></node>
+<node id="E09" label="Barthélémy LANDALLE"><attvalues><attvalue for="nom" value="LANDALLE"/><attvalue for="prenom" value="Barthélémy"/><attvalue for="role" value="etudiant"/><attvalue for="formation" value="BUT Informatique"/><attvalue for="annee" value="3"/><attvalue for="groupe" value="1A"/><attvalue for="professeur" value="Boulle Remi"/></attvalues><viz:color r="231" g="76" b="60"/><viz:size value="10"/></node>
+<node id="E10" label="Thomas LARROSE"><attvalues><attvalue for="nom" value="LARROSE"/><attvalue for="prenom" value="Thomas"/><attvalue for="role" value="etudiant"/><attvalue for="formation" value="BUT Informatique"/><attvalue for="annee" value="3"/><attvalue for="groupe" value="1A"/><attvalue for="professeur" value="Boulle Remi"/></attvalues><viz:color r="231" g="76" b="60"/><viz:size value="10"/></node>
+<node id="E11" label="Arthur LAVIGNE"><attvalues><attvalue for="nom" value="LAVIGNE"/><attvalue for="prenom" value="Arthur"/><attvalue for="role" value="etudiant"/><attvalue for="formation" value="BUT Informatique"/><attvalue for="annee" value="3"/><attvalue for="groupe" value="1A"/><attvalue for="professeur" value="Boulle Remi"/></attvalues><viz:color r="231" g="76" b="60"/><viz:size value="10"/></node>
+<node id="E12" label="Lucie MARTINEZ"><attvalues><attvalue for="nom" value="MARTINEZ"/><attvalue for="prenom" value="Lucie"/><attvalue for="role" value="etudiant"/><attvalue for="formation" value="BUT Informatique"/><attvalue for="annee" value="3"/><attvalue for="groupe" value="1A"/><attvalue for="professeur" value="Boulle Remi"/></attvalues><viz:color r="231" g="76" b="60"/><viz:size value="10"/></node>
+<node id="E13" label="Johna PASCAL"><attvalues><attvalue for="nom" value="PASCAL"/><attvalue for="prenom" value="Johna"/><attvalue for="role" value="etudiant"/><attvalue for="formation" value="BUT Informatique"/><attvalue for="annee" value="3"/><attvalue for="groupe" value="1A"/><attvalue for="professeur" value="Boulle Remi"/></attvalues><viz:color r="231" g="76" b="60"/><viz:size value="10"/></node>
+<node id="E14" label="Chems Faraj SAADI"><attvalues><attvalue for="nom" value="SAADI"/><attvalue for="prenom" value="Chems Faraj"/><attvalue for="role" value="etudiant"/><attvalue for="formation" value="BUT Informatique"/><attvalue for="annee" value="3"/><attvalue for="groupe" value="1A"/><attvalue for="professeur" value="Boulle Remi"/></attvalues><viz:color r="231" g="76" b="60"/><viz:size value="10"/></node>
+<node id="E15" label="Gabin VELAY"><attvalues><attvalue for="nom" value="VELAY"/><attvalue for="prenom" value="Gabin"/><attvalue for="role" value="etudiant"/><attvalue for="formation" value="BUT Informatique"/><attvalue for="annee" value="3"/><attvalue for="groupe" value="1A"/><attvalue for="professeur" value="Boulle Remi"/></attvalues><viz:color r="231" g="76" b="60"/><viz:size value="10"/></node>
+<node id="E16" label="Mathis AMAMOU"><attvalues><attvalue for="nom" value="AMAMOU"/><attvalue for="prenom" value="Mathis"/><attvalue for="role" value="etudiant"/><attvalue for="formation" value="BUT Informatique"/><attvalue for="annee" value="3"/><attvalue for="groupe" value="1B"/><attvalue for="professeur" value="Boulle Remi"/></attvalues><viz:color r="52" g="152" b="219"/><viz:size value="10"/></node>
+<node id="E17" label="Omar BACHNOU"><attvalues><attvalue for="nom" value="BACHNOU"/><attvalue for="prenom" value="Omar"/><attvalue for="role" value="etudiant"/><attvalue for="formation" value="BUT Informatique"/><attvalue for="annee" value="3"/><attvalue for="groupe" value="1B"/><attvalue for="professeur" value="Boulle Remi"/></attvalues><viz:color r="52" g="152" b="219"/><viz:size value="10"/></node>
+<node id="E18" label="Hadien BENOIT"><attvalues><attvalue for="nom" value="BENOIT"/><attvalue for="prenom" value="Hadien"/><attvalue for="role" value="etudiant"/><attvalue for="formation" value="BUT Informatique"/><attvalue for="annee" value="3"/><attvalue for="groupe" value="1B"/><attvalue for="professeur" value="Boulle Remi"/></attvalues><viz:color r="52" g="152" b="219"/><viz:size value="10"/></node>
+<node id="E19" label="Yassir BOULOUIHA"><attvalues><attvalue for="nom" value="BOULOUIHA"/><attvalue for="prenom" value="Yassir"/><attvalue for="role" value="etudiant"/><attvalue for="formation" value="BUT Informatique"/><attvalue for="annee" value="3"/><attvalue for="groupe" value="1B"/><attvalue for="professeur" value="Boulle Remi"/></attvalues><viz:color r="52" g="152" b="219"/><viz:size value="10"/></node>
+<node id="E20" label="Arthur CARLI"><attvalues><attvalue for="nom" value="CARLI"/><attvalue for="prenom" value="Arthur"/><attvalue for="role" value="etudiant"/><attvalue for="formation" value="BUT Informatique"/><attvalue for="annee" value="3"/><attvalue for="groupe" value="1B"/><attvalue for="professeur" value="Boulle Remi"/></attvalues><viz:color r="52" g="152" b="219"/><viz:size value="10"/></node>
+<node id="E21" label="Evan CHAMIOT PRIEUR"><attvalues><attvalue for="nom" value="CHAMIOT PRIEUR"/><attvalue for="prenom" value="Evan"/><attvalue for="role" value="etudiant"/><attvalue for="formation" value="BUT Informatique"/><attvalue for="annee" value="3"/><attvalue for="groupe" value="1B"/><attvalue for="professeur" value="Boulle Remi"/></attvalues><viz:color r="52" g="152" b="219"/><viz:size value="10"/></node>
+<node id="E22" label="Titouan DELAPLAGNE"><attvalues><attvalue for="nom" value="DELAPLAGNE"/><attvalue for="prenom" value="Titouan"/><attvalue for="role" value="etudiant"/><attvalue for="formation" value="BUT Informatique"/><attvalue for="annee" value="3"/><attvalue for="groupe" value="1B"/><attvalue for="professeur" value="Boulle Remi"/></attvalues><viz:color r="52" g="152" b="219"/><viz:size value="10"/></node>
+<node id="E23" label="Jinhai-Andrei FENG"><attvalues><attvalue for="nom" value="FENG"/><attvalue for="prenom" value="Jinhai-Andrei"/><attvalue for="role" value="etudiant"/><attvalue for="formation" value="BUT Informatique"/><attvalue for="annee" value="3"/><attvalue for="groupe" value="1B"/><attvalue for="professeur" value="Boulle Remi"/></attvalues><viz:color r="52" g="152" b="219"/><viz:size value="10"/></node>
+<node id="E24" label="Martin GUIBERT"><attvalues><attvalue for="nom" value="GUIBERT"/><attvalue for="prenom" value="Martin"/><attvalue for="role" value="etudiant"/><attvalue for="formation" value="BUT Informatique"/><attvalue for="annee" value="3"/><attvalue for="groupe" value="1B"/><attvalue for="professeur" value="Boulle Remi"/></attvalues><viz:color r="52" g="152" b="219"/><viz:size value="10"/></node>
+<node id="E25" label="Ali-Adam LABADI"><attvalues><attvalue for="nom" value="LABADI"/><attvalue for="prenom" value="Ali-Adam"/><attvalue for="role" value="etudiant"/><attvalue for="formation" value="BUT Informatique"/><attvalue for="annee" value="3"/><attvalue for="groupe" value="1B"/><attvalue for="professeur" value="Boulle Remi"/></attvalues><viz:color r="52" g="152" b="219"/><viz:size value="10"/></node>
+<node id="E26" label="Nolan MALHERBE"><attvalues><attvalue for="nom" value="MALHERBE"/><attvalue for="prenom" value="Nolan"/><attvalue for="role" value="etudiant"/><attvalue for="formation" value="BUT Informatique"/><attvalue for="annee" value="3"/><attvalue for="groupe" value="1B"/><attvalue for="professeur" value="Boulle Remi"/></attvalues><viz:color r="52" g="152" b="219"/><viz:size value="10"/></node>
+<node id="E27" label="Dimitri MARECHAL"><attvalues><attvalue for="nom" value="MARECHAL"/><attvalue for="prenom" value="Dimitri"/><attvalue for="role" value="etudiant"/><attvalue for="formation" value="BUT Informatique"/><attvalue for="annee" value="3"/><attvalue for="groupe" value="1B"/><attvalue for="professeur" value="Boulle Remi"/></attvalues><viz:color r="52" g="152" b="219"/><viz:size value="10"/></node>
+<node id="E28" label="Erwan PAULOIN"><attvalues><attvalue for="nom" value="PAULOIN"/><attvalue for="prenom" value="Erwan"/><attvalue for="role" value="etudiant"/><attvalue for="formation" value="BUT Informatique"/><attvalue for="annee" value="3"/><attvalue for="groupe" value="1B"/><attvalue for="professeur" value="Boulle Remi"/></attvalues><viz:color r="52" g="152" b="219"/><viz:size value="10"/></node>
+<node id="E29" label="Alexis PIQUEPE"><attvalues><attvalue for="nom" value="PIQUEPE"/><attvalue for="prenom" value="Alexis"/><attvalue for="role" value="etudiant"/><attvalue for="formation" value="BUT Informatique"/><attvalue for="annee" value="3"/><attvalue for="groupe" value="1B"/><attvalue for="professeur" value="Boulle Remi"/></attvalues><viz:color r="52" g="152" b="219"/><viz:size value="10"/></node>
+<node id="E30" label="Owen SOUBAIGNE"><attvalues><attvalue for="nom" value="SOUBAIGNE"/><attvalue for="prenom" value="Owen"/><attvalue for="role" value="etudiant"/><attvalue for="formation" value="BUT Informatique"/><attvalue for="annee" value="3"/><attvalue for="groupe" value="1B"/><attvalue for="professeur" value="Boulle Remi"/></attvalues><viz:color r="52" g="152" b="219"/><viz:size value="10"/></node>
+<node id="P01" label="Remi Boulle"><attvalues><attvalue for="nom" value="BOULLE"/><attvalue for="prenom" value="Remi"/><attvalue for="role" value="professeur"/><attvalue for="formation" value="BUT Informatique"/><attvalue for="annee" value="3"/><attvalue for="groupe" value="Professeur"/><attvalue for="professeur" value="Boulle Remi"/></attvalues><viz:color r="243" g="156" b="18"/><viz:size value="20"/></node>
+</nodes><edges>
+<edge id="L0" source="E01" target="E02"><attvalues><attvalue for="type" value="meme groupe 1A"/></attvalues></edge>
+<edge id="L1" source="E01" target="E03"><attvalues><attvalue for="type" value="meme groupe 1A"/></attvalues></edge>
+<edge id="L2" source="E01" target="E04"><attvalues><attvalue for="type" value="meme groupe 1A"/></attvalues></edge>
+<edge id="L3" source="E01" target="E05"><attvalues><attvalue for="type" value="meme groupe 1A"/></attvalues></edge>
+<edge id="L4" source="E01" target="E06"><attvalues><attvalue for="type" value="meme groupe 1A"/></attvalues></edge>
+<edge id="L5" source="E01" target="E07"><attvalues><attvalue for="type" value="meme groupe 1A"/></attvalues></edge>
+<edge id="L6" source="E01" target="E08"><attvalues><attvalue for="type" value="meme groupe 1A"/></attvalues></edge>
+<edge id="L7" source="E01" target="E09"><attvalues><attvalue for="type" value="meme groupe 1A"/></attvalues></edge>
+<edge id="L8" source="E01" target="E10"><attvalues><attvalue for="type" value="meme groupe 1A"/></attvalues></edge>
+<edge id="L9" source="E01" target="E11"><attvalues><attvalue for="type" value="meme groupe 1A"/></attvalues></edge>
+<edge id="L10" source="E01" target="E12"><attvalues><attvalue for="type" value="meme groupe 1A"/></attvalues></edge>
+<edge id="L11" source="E01" target="E13"><attvalues><attvalue for="type" value="meme groupe 1A"/></attvalues></edge>
+<edge id="L12" source="E01" target="E14"><attvalues><attvalue for="type" value="meme groupe 1A"/></attvalues></edge>
+<edge id="L13" source="E01" target="E15"><attvalues><attvalue for="type" value="meme groupe 1A"/></attvalues></edge>
+<edge id="L14" source="E02" target="E03"><attvalues><attvalue for="type" value="meme groupe 1A"/></attvalues></edge>
+<edge id="L15" source="E02" target="E04"><attvalues><attvalue for="type" value="meme groupe 1A"/></attvalues></edge>
+<edge id="L16" source="E02" target="E05"><attvalues><attvalue for="type" value="meme groupe 1A"/></attvalues></edge>
+<edge id="L17" source="E02" target="E06"><attvalues><attvalue for="type" value="meme groupe 1A"/></attvalues></edge>
+<edge id="L18" source="E02" target="E07"><attvalues><attvalue for="type" value="meme groupe 1A"/></attvalues></edge>
+<edge id="L19" source="E02" target="E08"><attvalues><attvalue for="type" value="meme groupe 1A"/></attvalues></edge>
+<edge id="L20" source="E02" target="E09"><attvalues><attvalue for="type" value="meme groupe 1A"/></attvalues></edge>
+<edge id="L21" source="E02" target="E10"><attvalues><attvalue for="type" value="meme groupe 1A"/></attvalues></edge>
+<edge id="L22" source="E02" target="E11"><attvalues><attvalue for="type" value="meme groupe 1A"/></attvalues></edge>
+<edge id="L23" source="E02" target="E12"><attvalues><attvalue for="type" value="meme groupe 1A"/></attvalues></edge>
+<edge id="L24" source="E02" target="E13"><attvalues><attvalue for="type" value="meme groupe 1A"/></attvalues></edge>
+<edge id="L25" source="E02" target="E14"><attvalues><attvalue for="type" value="meme groupe 1A"/></attvalues></edge>
+<edge id="L26" source="E02" target="E15"><attvalues><attvalue for="type" value="meme groupe 1A"/></attvalues></edge>
+<edge id="L27" source="E03" target="E04"><attvalues><attvalue for="type" value="meme groupe 1A"/></attvalues></edge>
+<edge id="L28" source="E03" target="E05"><attvalues><attvalue for="type" value="meme groupe 1A"/></attvalues></edge>
+<edge id="L29" source="E03" target="E06"><attvalues><attvalue for="type" value="meme groupe 1A"/></attvalues></edge>
+<edge id="L30" source="E03" target="E07"><attvalues><attvalue for="type" value="meme groupe 1A"/></attvalues></edge>
+<edge id="L31" source="E03" target="E08"><attvalues><attvalue for="type" value="meme groupe 1A"/></attvalues></edge>
+<edge id="L32" source="E03" target="E09"><attvalues><attvalue for="type" value="meme groupe 1A"/></attvalues></edge>
+<edge id="L33" source="E03" target="E10"><attvalues><attvalue for="type" value="meme groupe 1A"/></attvalues></edge>
+<edge id="L34" source="E03" target="E11"><attvalues><attvalue for="type" value="meme groupe 1A"/></attvalues></edge>
+<edge id="L35" source="E03" target="E12"><attvalues><attvalue for="type" value="meme groupe 1A"/></attvalues></edge>
+<edge id="L36" source="E03" target="E13"><attvalues><attvalue for="type" value="meme groupe 1A"/></attvalues></edge>
+<edge id="L37" source="E03" target="E14"><attvalues><attvalue for="type" value="meme groupe 1A"/></attvalues></edge>
+<edge id="L38" source="E03" target="E15"><attvalues><attvalue for="type" value="meme groupe 1A"/></attvalues></edge>
+<edge id="L39" source="E04" target="E05"><attvalues><attvalue for="type" value="meme groupe 1A"/></attvalues></edge>
+<edge id="L40" source="E04" target="E06"><attvalues><attvalue for="type" value="meme groupe 1A"/></attvalues></edge>
+<edge id="L41" source="E04" target="E07"><attvalues><attvalue for="type" value="meme groupe 1A"/></attvalues></edge>
+<edge id="L42" source="E04" target="E08"><attvalues><attvalue for="type" value="meme groupe 1A"/></attvalues></edge>
+<edge id="L43" source="E04" target="E09"><attvalues><attvalue for="type" value="meme groupe 1A"/></attvalues></edge>
+<edge id="L44" source="E04" target="E10"><attvalues><attvalue for="type" value="meme groupe 1A"/></attvalues></edge>
+<edge id="L45" source="E04" target="E11"><attvalues><attvalue for="type" value="meme groupe 1A"/></attvalues></edge>
+<edge id="L46" source="E04" target="E12"><attvalues><attvalue for="type" value="meme groupe 1A"/></attvalues></edge>
+<edge id="L47" source="E04" target="E13"><attvalues><attvalue for="type" value="meme groupe 1A"/></attvalues></edge>
+<edge id="L48" source="E04" target="E14"><attvalues><attvalue for="type" value="meme groupe 1A"/></attvalues></edge>
+<edge id="L49" source="E04" target="E15"><attvalues><attvalue for="type" value="meme groupe 1A"/></attvalues></edge>
+<edge id="L50" source="E05" target="E06"><attvalues><attvalue for="type" value="meme groupe 1A"/></attvalues></edge>
+<edge id="L51" source="E05" target="E07"><attvalues><attvalue for="type" value="meme groupe 1A"/></attvalues></edge>
+<edge id="L52" source="E05" target="E08"><attvalues><attvalue for="type" value="meme groupe 1A"/></attvalues></edge>
+<edge id="L53" source="E05" target="E09"><attvalues><attvalue for="type" value="meme groupe 1A"/></attvalues></edge>
+<edge id="L54" source="E05" target="E10"><attvalues><attvalue for="type" value="meme groupe 1A"/></attvalues></edge>
+<edge id="L55" source="E05" target="E11"><attvalues><attvalue for="type" value="meme groupe 1A"/></attvalues></edge>
+<edge id="L56" source="E05" target="E12"><attvalues><attvalue for="type" value="meme groupe 1A"/></attvalues></edge>
+<edge id="L57" source="E05" target="E13"><attvalues><attvalue for="type" value="meme groupe 1A"/></attvalues></edge>
+<edge id="L58" source="E05" target="E14"><attvalues><attvalue for="type" value="meme groupe 1A"/></attvalues></edge>
+<edge id="L59" source="E05" target="E15"><attvalues><attvalue for="type" value="meme groupe 1A"/></attvalues></edge>
+<edge id="L60" source="E06" target="E07"><attvalues><attvalue for="type" value="meme groupe 1A"/></attvalues></edge>
+<edge id="L61" source="E06" target="E08"><attvalues><attvalue for="type" value="meme groupe 1A"/></attvalues></edge>
+<edge id="L62" source="E06" target="E09"><attvalues><attvalue for="type" value="meme groupe 1A"/></attvalues></edge>
+<edge id="L63" source="E06" target="E10"><attvalues><attvalue for="type" value="meme groupe 1A"/></attvalues></edge>
+<edge id="L64" source="E06" target="E11"><attvalues><attvalue for="type" value="meme groupe 1A"/></attvalues></edge>
+<edge id="L65" source="E06" target="E12"><attvalues><attvalue for="type" value="meme groupe 1A"/></attvalues></edge>
+<edge id="L66" source="E06" target="E13"><attvalues><attvalue for="type" value="meme groupe 1A"/></attvalues></edge>
+<edge id="L67" source="E06" target="E14"><attvalues><attvalue for="type" value="meme groupe 1A"/></attvalues></edge>
+<edge id="L68" source="E06" target="E15"><attvalues><attvalue for="type" value="meme groupe 1A"/></attvalues></edge>
+<edge id="L69" source="E07" target="E08"><attvalues><attvalue for="type" value="meme groupe 1A"/></attvalues></edge>
+<edge id="L70" source="E07" target="E09"><attvalues><attvalue for="type" value="meme groupe 1A"/></attvalues></edge>
+<edge id="L71" source="E07" target="E10"><attvalues><attvalue for="type" value="meme groupe 1A"/></attvalues></edge>
+<edge id="L72" source="E07" target="E11"><attvalues><attvalue for="type" value="meme groupe 1A"/></attvalues></edge>
+<edge id="L73" source="E07" target="E12"><attvalues><attvalue for="type" value="meme groupe 1A"/></attvalues></edge>
+<edge id="L74" source="E07" target="E13"><attvalues><attvalue for="type" value="meme groupe 1A"/></attvalues></edge>
+<edge id="L75" source="E07" target="E14"><attvalues><attvalue for="type" value="meme groupe 1A"/></attvalues></edge>
+<edge id="L76" source="E07" target="E15"><attvalues><attvalue for="type" value="meme groupe 1A"/></attvalues></edge>
+<edge id="L77" source="E08" target="E09"><attvalues><attvalue for="type" value="meme groupe 1A"/></attvalues></edge>
+<edge id="L78" source="E08" target="E10"><attvalues><attvalue for="type" value="meme groupe 1A"/></attvalues></edge>
+<edge id="L79" source="E08" target="E11"><attvalues><attvalue for="type" value="meme groupe 1A"/></attvalues></edge>
+<edge id="L80" source="E08" target="E12"><attvalues><attvalue for="type" value="meme groupe 1A"/></attvalues></edge>
+<edge id="L81" source="E08" target="E13"><attvalues><attvalue for="type" value="meme groupe 1A"/></attvalues></edge>
+<edge id="L82" source="E08" target="E14"><attvalues><attvalue for="type" value="meme groupe 1A"/></attvalues></edge>
+<edge id="L83" source="E08" target="E15"><attvalues><attvalue for="type" value="meme groupe 1A"/></attvalues></edge>
+<edge id="L84" source="E09" target="E10"><attvalues><attvalue for="type" value="meme groupe 1A"/></attvalues></edge>
+<edge id="L85" source="E09" target="E11"><attvalues><attvalue for="type" value="meme groupe 1A"/></attvalues></edge>
+<edge id="L86" source="E09" target="E12"><attvalues><attvalue for="type" value="meme groupe 1A"/></attvalues></edge>
+<edge id="L87" source="E09" target="E13"><attvalues><attvalue for="type" value="meme groupe 1A"/></attvalues></edge>
+<edge id="L88" source="E09" target="E14"><attvalues><attvalue for="type" value="meme groupe 1A"/></attvalues></edge>
+<edge id="L89" source="E09" target="E15"><attvalues><attvalue for="type" value="meme groupe 1A"/></attvalues></edge>
+<edge id="L90" source="E10" target="E11"><attvalues><attvalue for="type" value="meme groupe 1A"/></attvalues></edge>
+<edge id="L91" source="E10" target="E12"><attvalues><attvalue for="type" value="meme groupe 1A"/></attvalues></edge>
+<edge id="L92" source="E10" target="E13"><attvalues><attvalue for="type" value="meme groupe 1A"/></attvalues></edge>
+<edge id="L93" source="E10" target="E14"><attvalues><attvalue for="type" value="meme groupe 1A"/></attvalues></edge>
+<edge id="L94" source="E10" target="E15"><attvalues><attvalue for="type" value="meme groupe 1A"/></attvalues></edge>
+<edge id="L95" source="E11" target="E12"><attvalues><attvalue for="type" value="meme groupe 1A"/></attvalues></edge>
+<edge id="L96" source="E11" target="E13"><attvalues><attvalue for="type" value="meme groupe 1A"/></attvalues></edge>
+<edge id="L97" source="E11" target="E14"><attvalues><attvalue for="type" value="meme groupe 1A"/></attvalues></edge>
+<edge id="L98" source="E11" target="E15"><attvalues><attvalue for="type" value="meme groupe 1A"/></attvalues></edge>
+<edge id="L99" source="E12" target="E13"><attvalues><attvalue for="type" value="meme groupe 1A"/></attvalues></edge>
+<edge id="L100" source="E12" target="E14"><attvalues><attvalue for="type" value="meme groupe 1A"/></attvalues></edge>
+<edge id="L101" source="E12" target="E15"><attvalues><attvalue for="type" value="meme groupe 1A"/></attvalues></edge>
+<edge id="L102" source="E13" target="E14"><attvalues><attvalue for="type" value="meme groupe 1A"/></attvalues></edge>
+<edge id="L103" source="E13" target="E15"><attvalues><attvalue for="type" value="meme groupe 1A"/></attvalues></edge>
+<edge id="L104" source="E14" target="E15"><attvalues><attvalue for="type" value="meme groupe 1A"/></attvalues></edge>
+<edge id="L105" source="E16" target="E17"><attvalues><attvalue for="type" value="meme groupe 1B"/></attvalues></edge>
+<edge id="L106" source="E16" target="E18"><attvalues><attvalue for="type" value="meme groupe 1B"/></attvalues></edge>
+<edge id="L107" source="E16" target="E19"><attvalues><attvalue for="type" value="meme groupe 1B"/></attvalues></edge>
+<edge id="L108" source="E16" target="E20"><attvalues><attvalue for="type" value="meme groupe 1B"/></attvalues></edge>
+<edge id="L109" source="E16" target="E21"><attvalues><attvalue for="type" value="meme groupe 1B"/></attvalues></edge>
+<edge id="L110" source="E16" target="E22"><attvalues><attvalue for="type" value="meme groupe 1B"/></attvalues></edge>
+<edge id="L111" source="E16" target="E23"><attvalues><attvalue for="type" value="meme groupe 1B"/></attvalues></edge>
+<edge id="L112" source="E16" target="E24"><attvalues><attvalue for="type" value="meme groupe 1B"/></attvalues></edge>
+<edge id="L113" source="E16" target="E25"><attvalues><attvalue for="type" value="meme groupe 1B"/></attvalues></edge>
+<edge id="L114" source="E16" target="E26"><attvalues><attvalue for="type" value="meme groupe 1B"/></attvalues></edge>
+<edge id="L115" source="E16" target="E27"><attvalues><attvalue for="type" value="meme groupe 1B"/></attvalues></edge>
+<edge id="L116" source="E16" target="E28"><attvalues><attvalue for="type" value="meme groupe 1B"/></attvalues></edge>
+<edge id="L117" source="E16" target="E29"><attvalues><attvalue for="type" value="meme groupe 1B"/></attvalues></edge>
+<edge id="L118" source="E16" target="E30"><attvalues><attvalue for="type" value="meme groupe 1B"/></attvalues></edge>
+<edge id="L119" source="E17" target="E18"><attvalues><attvalue for="type" value="meme groupe 1B"/></attvalues></edge>
+<edge id="L120" source="E17" target="E19"><attvalues><attvalue for="type" value="meme groupe 1B"/></attvalues></edge>
+<edge id="L121" source="E17" target="E20"><attvalues><attvalue for="type" value="meme groupe 1B"/></attvalues></edge>
+<edge id="L122" source="E17" target="E21"><attvalues><attvalue for="type" value="meme groupe 1B"/></attvalues></edge>
+<edge id="L123" source="E17" target="E22"><attvalues><attvalue for="type" value="meme groupe 1B"/></attvalues></edge>
+<edge id="L124" source="E17" target="E23"><attvalues><attvalue for="type" value="meme groupe 1B"/></attvalues></edge>
+<edge id="L125" source="E17" target="E24"><attvalues><attvalue for="type" value="meme groupe 1B"/></attvalues></edge>
+<edge id="L126" source="E17" target="E25"><attvalues><attvalue for="type" value="meme groupe 1B"/></attvalues></edge>
+<edge id="L127" source="E17" target="E26"><attvalues><attvalue for="type" value="meme groupe 1B"/></attvalues></edge>
+<edge id="L128" source="E17" target="E27"><attvalues><attvalue for="type" value="meme groupe 1B"/></attvalues></edge>
+<edge id="L129" source="E17" target="E28"><attvalues><attvalue for="type" value="meme groupe 1B"/></attvalues></edge>
+<edge id="L130" source="E17" target="E29"><attvalues><attvalue for="type" value="meme groupe 1B"/></attvalues></edge>
+<edge id="L131" source="E17" target="E30"><attvalues><attvalue for="type" value="meme groupe 1B"/></attvalues></edge>
+<edge id="L132" source="E18" target="E19"><attvalues><attvalue for="type" value="meme groupe 1B"/></attvalues></edge>
+<edge id="L133" source="E18" target="E20"><attvalues><attvalue for="type" value="meme groupe 1B"/></attvalues></edge>
+<edge id="L134" source="E18" target="E21"><attvalues><attvalue for="type" value="meme groupe 1B"/></attvalues></edge>
+<edge id="L135" source="E18" target="E22"><attvalues><attvalue for="type" value="meme groupe 1B"/></attvalues></edge>
+<edge id="L136" source="E18" target="E23"><attvalues><attvalue for="type" value="meme groupe 1B"/></attvalues></edge>
+<edge id="L137" source="E18" target="E24"><attvalues><attvalue for="type" value="meme groupe 1B"/></attvalues></edge>
+<edge id="L138" source="E18" target="E25"><attvalues><attvalue for="type" value="meme groupe 1B"/></attvalues></edge>
+<edge id="L139" source="E18" target="E26"><attvalues><attvalue for="type" value="meme groupe 1B"/></attvalues></edge>
+<edge id="L140" source="E18" target="E27"><attvalues><attvalue for="type" value="meme groupe 1B"/></attvalues></edge>
+<edge id="L141" source="E18" target="E28"><attvalues><attvalue for="type" value="meme groupe 1B"/></attvalues></edge>
+<edge id="L142" source="E18" target="E29"><attvalues><attvalue for="type" value="meme groupe 1B"/></attvalues></edge>
+<edge id="L143" source="E18" target="E30"><attvalues><attvalue for="type" value="meme groupe 1B"/></attvalues></edge>
+<edge id="L144" source="E19" target="E20"><attvalues><attvalue for="type" value="meme groupe 1B"/></attvalues></edge>
+<edge id="L145" source="E19" target="E21"><attvalues><attvalue for="type" value="meme groupe 1B"/></attvalues></edge>
+<edge id="L146" source="E19" target="E22"><attvalues><attvalue for="type" value="meme groupe 1B"/></attvalues></edge>
+<edge id="L147" source="E19" target="E23"><attvalues><attvalue for="type" value="meme groupe 1B"/></attvalues></edge>
+<edge id="L148" source="E19" target="E24"><attvalues><attvalue for="type" value="meme groupe 1B"/></attvalues></edge>
+<edge id="L149" source="E19" target="E25"><attvalues><attvalue for="type" value="meme groupe 1B"/></attvalues></edge>
+<edge id="L150" source="E19" target="E26"><attvalues><attvalue for="type" value="meme groupe 1B"/></attvalues></edge>
+<edge id="L151" source="E19" target="E27"><attvalues><attvalue for="type" value="meme groupe 1B"/></attvalues></edge>
+<edge id="L152" source="E19" target="E28"><attvalues><attvalue for="type" value="meme groupe 1B"/></attvalues></edge>
+<edge id="L153" source="E19" target="E29"><attvalues><attvalue for="type" value="meme groupe 1B"/></attvalues></edge>
+<edge id="L154" source="E19" target="E30"><attvalues><attvalue for="type" value="meme groupe 1B"/></attvalues></edge>
+<edge id="L155" source="E20" target="E21"><attvalues><attvalue for="type" value="meme groupe 1B"/></attvalues></edge>
+<edge id="L156" source="E20" target="E22"><attvalues><attvalue for="type" value="meme groupe 1B"/></attvalues></edge>
+<edge id="L157" source="E20" target="E23"><attvalues><attvalue for="type" value="meme groupe 1B"/></attvalues></edge>
+<edge id="L158" source="E20" target="E24"><attvalues><attvalue for="type" value="meme groupe 1B"/></attvalues></edge>
+<edge id="L159" source="E20" target="E25"><attvalues><attvalue for="type" value="meme groupe 1B"/></attvalues></edge>
+<edge id="L160" source="E20" target="E26"><attvalues><attvalue for="type" value="meme groupe 1B"/></attvalues></edge>
+<edge id="L161" source="E20" target="E27"><attvalues><attvalue for="type" value="meme groupe 1B"/></attvalues></edge>
+<edge id="L162" source="E20" target="E28"><attvalues><attvalue for="type" value="meme groupe 1B"/></attvalues></edge>
+<edge id="L163" source="E20" target="E29"><attvalues><attvalue for="type" value="meme groupe 1B"/></attvalues></edge>
+<edge id="L164" source="E20" target="E30"><attvalues><attvalue for="type" value="meme groupe 1B"/></attvalues></edge>
+<edge id="L165" source="E21" target="E22"><attvalues><attvalue for="type" value="meme groupe 1B"/></attvalues></edge>
+<edge id="L166" source="E21" target="E23"><attvalues><attvalue for="type" value="meme groupe 1B"/></attvalues></edge>
+<edge id="L167" source="E21" target="E24"><attvalues><attvalue for="type" value="meme groupe 1B"/></attvalues></edge>
+<edge id="L168" source="E21" target="E25"><attvalues><attvalue for="type" value="meme groupe 1B"/></attvalues></edge>
+<edge id="L169" source="E21" target="E26"><attvalues><attvalue for="type" value="meme groupe 1B"/></attvalues></edge>
+<edge id="L170" source="E21" target="E27"><attvalues><attvalue for="type" value="meme groupe 1B"/></attvalues></edge>
+<edge id="L171" source="E21" target="E28"><attvalues><attvalue for="type" value="meme groupe 1B"/></attvalues></edge>
+<edge id="L172" source="E21" target="E29"><attvalues><attvalue for="type" value="meme groupe 1B"/></attvalues></edge>
+<edge id="L173" source="E21" target="E30"><attvalues><attvalue for="type" value="meme groupe 1B"/></attvalues></edge>
+<edge id="L174" source="E22" target="E23"><attvalues><attvalue for="type" value="meme groupe 1B"/></attvalues></edge>
+<edge id="L175" source="E22" target="E24"><attvalues><attvalue for="type" value="meme groupe 1B"/></attvalues></edge>
+<edge id="L176" source="E22" target="E25"><attvalues><attvalue for="type" value="meme groupe 1B"/></attvalues></edge>
+<edge id="L177" source="E22" target="E26"><attvalues><attvalue for="type" value="meme groupe 1B"/></attvalues></edge>
+<edge id="L178" source="E22" target="E27"><attvalues><attvalue for="type" value="meme groupe 1B"/></attvalues></edge>
+<edge id="L179" source="E22" target="E28"><attvalues><attvalue for="type" value="meme groupe 1B"/></attvalues></edge>
+<edge id="L180" source="E22" target="E29"><attvalues><attvalue for="type" value="meme groupe 1B"/></attvalues></edge>
+<edge id="L181" source="E22" target="E30"><attvalues><attvalue for="type" value="meme groupe 1B"/></attvalues></edge>
+<edge id="L182" source="E23" target="E24"><attvalues><attvalue for="type" value="meme groupe 1B"/></attvalues></edge>
+<edge id="L183" source="E23" target="E25"><attvalues><attvalue for="type" value="meme groupe 1B"/></attvalues></edge>
+<edge id="L184" source="E23" target="E26"><attvalues><attvalue for="type" value="meme groupe 1B"/></attvalues></edge>
+<edge id="L185" source="E23" target="E27"><attvalues><attvalue for="type" value="meme groupe 1B"/></attvalues></edge>
+<edge id="L186" source="E23" target="E28"><attvalues><attvalue for="type" value="meme groupe 1B"/></attvalues></edge>
+<edge id="L187" source="E23" target="E29"><attvalues><attvalue for="type" value="meme groupe 1B"/></attvalues></edge>
+<edge id="L188" source="E23" target="E30"><attvalues><attvalue for="type" value="meme groupe 1B"/></attvalues></edge>
+<edge id="L189" source="E24" target="E25"><attvalues><attvalue for="type" value="meme groupe 1B"/></attvalues></edge>
+<edge id="L190" source="E24" target="E26"><attvalues><attvalue for="type" value="meme groupe 1B"/></attvalues></edge>
+<edge id="L191" source="E24" target="E27"><attvalues><attvalue for="type" value="meme groupe 1B"/></attvalues></edge>
+<edge id="L192" source="E24" target="E28"><attvalues><attvalue for="type" value="meme groupe 1B"/></attvalues></edge>
+<edge id="L193" source="E24" target="E29"><attvalues><attvalue for="type" value="meme groupe 1B"/></attvalues></edge>
+<edge id="L194" source="E24" target="E30"><attvalues><attvalue for="type" value="meme groupe 1B"/></attvalues></edge>
+<edge id="L195" source="E25" target="E26"><attvalues><attvalue for="type" value="meme groupe 1B"/></attvalues></edge>
+<edge id="L196" source="E25" target="E27"><attvalues><attvalue for="type" value="meme groupe 1B"/></attvalues></edge>
+<edge id="L197" source="E25" target="E28"><attvalues><attvalue for="type" value="meme groupe 1B"/></attvalues></edge>
+<edge id="L198" source="E25" target="E29"><attvalues><attvalue for="type" value="meme groupe 1B"/></attvalues></edge>
+<edge id="L199" source="E25" target="E30"><attvalues><attvalue for="type" value="meme groupe 1B"/></attvalues></edge>
+<edge id="L200" source="E26" target="E27"><attvalues><attvalue for="type" value="meme groupe 1B"/></attvalues></edge>
+<edge id="L201" source="E26" target="E28"><attvalues><attvalue for="type" value="meme groupe 1B"/></attvalues></edge>
+<edge id="L202" source="E26" target="E29"><attvalues><attvalue for="type" value="meme groupe 1B"/></attvalues></edge>
+<edge id="L203" source="E26" target="E30"><attvalues><attvalue for="type" value="meme groupe 1B"/></attvalues></edge>
+<edge id="L204" source="E27" target="E28"><attvalues><attvalue for="type" value="meme groupe 1B"/></attvalues></edge>
+<edge id="L205" source="E27" target="E29"><attvalues><attvalue for="type" value="meme groupe 1B"/></attvalues></edge>
+<edge id="L206" source="E27" target="E30"><attvalues><attvalue for="type" value="meme groupe 1B"/></attvalues></edge>
+<edge id="L207" source="E28" target="E29"><attvalues><attvalue for="type" value="meme groupe 1B"/></attvalues></edge>
+<edge id="L208" source="E28" target="E30"><attvalues><attvalue for="type" value="meme groupe 1B"/></attvalues></edge>
+<edge id="L209" source="E29" target="E30"><attvalues><attvalue for="type" value="meme groupe 1B"/></attvalues></edge>
+<edge id="L210" source="P01" target="E01"><attvalues><attvalue for="type" value="en cours avec le professeur"/></attvalues></edge>
+<edge id="L211" source="P01" target="E02"><attvalues><attvalue for="type" value="en cours avec le professeur"/></attvalues></edge>
+<edge id="L212" source="P01" target="E03"><attvalues><attvalue for="type" value="en cours avec le professeur"/></attvalues></edge>
+<edge id="L213" source="P01" target="E04"><attvalues><attvalue for="type" value="en cours avec le professeur"/></attvalues></edge>
+<edge id="L214" source="P01" target="E05"><attvalues><attvalue for="type" value="en cours avec le professeur"/></attvalues></edge>
+<edge id="L215" source="P01" target="E06"><attvalues><attvalue for="type" value="en cours avec le professeur"/></attvalues></edge>
+<edge id="L216" source="P01" target="E07"><attvalues><attvalue for="type" value="en cours avec le professeur"/></attvalues></edge>
+<edge id="L217" source="P01" target="E08"><attvalues><attvalue for="type" value="en cours avec le professeur"/></attvalues></edge>
+<edge id="L218" source="P01" target="E09"><attvalues><attvalue for="type" value="en cours avec le professeur"/></attvalues></edge>
+<edge id="L219" source="P01" target="E10"><attvalues><attvalue for="type" value="en cours avec le professeur"/></attvalues></edge>
+<edge id="L220" source="P01" target="E11"><attvalues><attvalue for="type" value="en cours avec le professeur"/></attvalues></edge>
+<edge id="L221" source="P01" target="E12"><attvalues><attvalue for="type" value="en cours avec le professeur"/></attvalues></edge>
+<edge id="L222" source="P01" target="E13"><attvalues><attvalue for="type" value="en cours avec le professeur"/></attvalues></edge>
+<edge id="L223" source="P01" target="E14"><attvalues><attvalue for="type" value="en cours avec le professeur"/></attvalues></edge>
+<edge id="L224" source="P01" target="E15"><attvalues><attvalue for="type" value="en cours avec le professeur"/></attvalues></edge>
+<edge id="L225" source="P01" target="E16"><attvalues><attvalue for="type" value="en cours avec le professeur"/></attvalues></edge>
+<edge id="L226" source="P01" target="E17"><attvalues><attvalue for="type" value="en cours avec le professeur"/></attvalues></edge>
+<edge id="L227" source="P01" target="E18"><attvalues><attvalue for="type" value="en cours avec le professeur"/></attvalues></edge>
+<edge id="L228" source="P01" target="E19"><attvalues><attvalue for="type" value="en cours avec le professeur"/></attvalues></edge>
+<edge id="L229" source="P01" target="E20"><attvalues><attvalue for="type" value="en cours avec le professeur"/></attvalues></edge>
+<edge id="L230" source="P01" target="E21"><attvalues><attvalue for="type" value="en cours avec le professeur"/></attvalues></edge>
+<edge id="L231" source="P01" target="E22"><attvalues><attvalue for="type" value="en cours avec le professeur"/></attvalues></edge>
+<edge id="L232" source="P01" target="E23"><attvalues><attvalue for="type" value="en cours avec le professeur"/></attvalues></edge>
+<edge id="L233" source="P01" target="E24"><attvalues><attvalue for="type" value="en cours avec le professeur"/></attvalues></edge>
+<edge id="L234" source="P01" target="E25"><attvalues><attvalue for="type" value="en cours avec le professeur"/></attvalues></edge>
+<edge id="L235" source="P01" target="E26"><attvalues><attvalue for="type" value="en cours avec le professeur"/></attvalues></edge>
+<edge id="L236" source="P01" target="E27"><attvalues><attvalue for="type" value="en cours avec le professeur"/></attvalues></edge>
+<edge id="L237" source="P01" target="E28"><attvalues><attvalue for="type" value="en cours avec le professeur"/></attvalues></edge>
+<edge id="L238" source="P01" target="E29"><attvalues><attvalue for="type" value="en cours avec le professeur"/></attvalues></edge>
+<edge id="L239" source="P01" target="E30"><attvalues><attvalue for="type" value="en cours avec le professeur"/></attvalues></edge>
+</edges></graph></gexf>
