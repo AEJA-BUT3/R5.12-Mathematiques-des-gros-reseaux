@@ -39,7 +39,7 @@
 **[6. Expérimentations](#s6)**
 - [6.1 Génération d'un réseau de Barabási-Albert (BA)](#s6-1)
 - [6.2 Analyse de la distribution des degrés](#s6-2)
-- [6.3 Étude du réseau Karate Club](#s6-3)
+- [6.3 Étude d'un réseau réel : le club de karaté de Zachary](#s6-3)
 - [6.4 Détection des communautés avec Louvain](#s6-4)
 
 **[7. Résultats et discussion](#s7)**
@@ -419,22 +419,19 @@ Nous avons mesuré les temps de quatre bibliothèques installables avec pip, sur
 <a id="s6"></a>
 ## 6. Expérimentations
 
+Cette partie met la théorie à l'épreuve. On génère d'abord un réseau de Barabási-Albert pour vérifier la loi de puissance, puis on passe à deux réseaux réels : le club de karaté de Zachary et les personnages des *Misérables*. Tous les calculs sont faits avec **NetworkX**. L'exposant γ est estimé avec la bibliothèque **powerlaw**.
+
 <a id="s6-1"></a>
-### 6.1 Comprendre pas à pas
+### 6.1 Génération d'un réseau de Barabási-Albert
 
-![La classe](/6.%20Experimentations/experimentations_reseaux/fig0a_classe.png)
+On fait grandir un réseau jusqu'à 10 000 sommets.\
+Chaque nouveau sommet se branche sur 3 sommets déjà présents :
 
-*Figure A - Le réseau d'amitiés et le nombre d'amis de chaque élève*
+```python
+G = nx.barabasi_albert_graph(n=10_000, m=3, seed=42)
+```
 
-- Un élève est un **sommet**, une amitié est une **arête**, le nombre d'amis est le **degré**.
-- **Règle des poignées de main** : il y a 10 traits et la somme des degrés vaut 20. Chaque amitié est comptée deux fois, donc *somme des degrés = 2 × nombre d'arêtes*.
-- **Moyenne ou médiane ?** Prenons 10 personnes, dont 9 ont entre 45 et 210 contacts et une célébrité en a 1 000 000. La moyenne est de 100 096 contacts, la médiane de 107,5.\
-Dans un réseau, quelques "stars" rendent la moyenne trompeuse.
-
-<a id="s6-2"></a>
-### 6.2 Probabilités et logarithmes
-
-**L'attachement préférentiel est un tirage au sort.** Chaque élève (sommet) reçoit autant de tickets que son degré, et chaque nouvel arrivant tire un ticket pour choisir à qui se relier. On part d'un triangle A, B, C :
+**Comment se fait le choix.** L'attachement préférentiel est un tirage au sort : chaque sommet reçoit autant de tickets que son degré, et le nouvel arrivant tire un ticket pour choisir à qui se relier. Exemple en partant d'un triangle A, B, C :
 
 | Arrivée | Degrés avant | Probabilité de choisir A | Tirage |
 |---|---|---|---|
@@ -442,61 +439,141 @@ Dans un réseau, quelques "stars" rendent la moyenne trompeuse.
 | E | A=3, B=2, C=2, D=1 | **3/8** | A |
 | F | A=4, B=2, C=2, D=1, E=1 | **2/5** | D |
 
-Chaque lien gagné augmente les chances d'en gagner un autre : c'est l'effet boule de neige.
+Chaque lien gagné augmente les chances d'en gagner un autre : c'est l'effet boule de neige qui fait apparaître les hubs.
 
-**Puissance contre exponentielle.** On compare deux façons de décroître : à k = 50, 2⁻ᵏ ≈ 10⁻¹⁵ alors que k⁻³ = 8·10⁻⁶. 
-On a donc la loi de puissance qui décroît beaucoup plus lentement : elle a une **queue lourde**, et c'est ce qui permet l'existence de hubs.
+**Le témoin.** Pour juger le résultat, on le compare à un réseau aléatoire d'Erdős-Rényi (ER) qui a autant de sommets et de liens. Les deux réseaux ont donc le même degré moyen :
 
-**Le logarithme transforme une puissance en droite.** Si P(k) = C·k⁻³, alors ln P(k) = ln C − 3 ln k : en échelle **log-log**, on obtient une droite de pente −3.
+| | Barabási-Albert | Erdős-Rényi (aléatoire) |
+|---|---:|---:|
+| Degré moyen | 6,0 | 6,0 |
+| Degré médian | 4 | 6 |
+| **Degré maximal** | **374** | **18** |
+
+*Tab. 3 : Le réseau BA comparé à un réseau aléatoire de même taille (N = 10 000).*
+
+La moyenne ne permet pas de distinguer les deux réseaux. Ce sont les extrêmes qui les séparent : le plus gros hub du réseau BA a 20 fois plus de liens que le sommet le plus connecté du réseau aléatoire. À l'inverse, la moitié des sommets BA ont 4 liens ou moins.
+
+Ce décalage entre moyenne et médiane est typique des réseaux à hubs. Prenons 10 personnes : 9 ont entre 45 et 210 contacts et une célébrité en a 1 000 000. La moyenne vaut 100 096 contacts, la médiane 107,5. Quelques « stars » suffisent à rendre la moyenne trompeuse.
+
+<a id="s6-2"></a>
+### 6.2 Analyse de la distribution des degrés
+
+**Pourquoi tracer en log-log.** Dans toute cette partie, k désigne le degré d'un sommet, c'est-à-dire son nombre de liens, et P(k) la proportion de sommets qui ont exactement k liens.\
+Une loi de puissance et une loi exponentielle se ressemblent en échelle normale : les deux décroissent vite. Elles se séparent pourtant nettement quand le degré k grandit. À k = 50, 2⁻ᵏ ≈ 10⁻¹⁵ alors que k⁻³ = 8·10⁻⁶.\
+La loi de puissance décroît beaucoup plus lentement : elle a une queue lourde, et c'est ce qui permet l'existence de hubs.
+
+Le logarithme rend la différence visible. Si P(k) = C·k⁻ᵞ, alors ln P(k) = ln C − γ·ln k : en échelle **log-log**, une loi de puissance devient une **droite de pente −γ**.
 
 ![Puissance vs exponentielle](/6.%20Experimentations/experimentations_reseaux/fig0b_puissance_vs_expo.png)
 
-*Figure B - Les deux lois se ressemblent en échelle normale mais se séparent nettement en log-log*
+*Figure A : Les deux lois se ressemblent en échelle normale mais se séparent nettement en log-log.*
+
+**Ce qu'on observe sur notre réseau.** Le graphique compte combien de sommets ont exactement k liens.
+
+![Distribution des degrés](/6.%20Experimentations/experimentations_reseaux/fig1_distribution_degres.png)
+
+*Figure B : À gauche, la distribution du réseau BA en log-log avec la courbe théorique 2m(m+1)/(k(k+1)(k+2)). À droite, la comparaison avec le réseau aléatoire.*
+
+- Les points du réseau BA s'alignent sur la courbe théorique jusqu'à des degrés de l'ordre de 300 : c'est bien une loi de puissance.
+- Le réseau aléatoire s'arrête net : aucun sommet n'a plus de 18 liens.
+
+**Estimation de l'exposant γ.** γ mesure la pente de la droite, c'est-à-dire la vitesse à laquelle les hubs se raréfient.
+
+- Par **maximum de vraisemblance** : **γ = 2,84 ± 0,04**, pour une valeur théorique de 3. L'écart vient de la taille finie du réseau.
+- Par **régression linéaire** en log-log, méthode plus simple mais biaisée : γ = 2,77.
+- Le test de rapport de vraisemblance rejette une loi exponentielle (p < 10⁻⁷).
+- γ ne dépend pas de m : on trouve entre 2,80 et 2,86 pour m allant de 1 à 8, comme le prévoit la démonstration de la partie 3.
 
 <a id="s6-3"></a>
-### 6.3 Rassemblement des groupes
+### 6.3 Étude d'un réseau réel : le club de karaté de Zachary
 
-On va regarder le réseau **se ranger tout seul**.
-Règle physique simple : chaque arête est un **ressort** qui rapproche ses deux sommets, et tous les sommets se **repoussent** comme des aimants.
+Le réseau relie les 34 membres d'un club de karaté universitaire étudié par Wayne Zachary dans les années 1970. Une arête relie deux membres qui se fréquentent en dehors du club. Après une dispute entre l'instructeur (sommet 0) et l'administrateur (sommet 33), le club s'est scindé en deux. On connaît le camp choisi par chaque membre, ce qui permettra de vérifier les résultats de Louvain.
 
-On jette les 34 membres au hasard :
+| Sommets / arêtes | Degré moyen / maximal | Clustering | Distance moyenne |
+|---|---|---:|---:|
+| 34 / 78 | 4,6 / 17 | **0,57** | 2,4 |
+
+*Tab. 4 : Caractéristiques du club de karaté.*
+
+- Chaque membre a en moyenne 4 à 5 amis ; le plus connecté en a 17. Les deux leaders, 0 et 33, sont les deux hubs du réseau.
+- Il suffit en moyenne de 2,4 étapes pour relier deux membres.
+- Le **clustering** mesure si deux amis d'un même membre sont aussi amis entre eux. Il vaut 0,57 ici, environ **30 fois plus** que dans un réseau BA de même taille (0,02). C'est la principale limite du modèle BA : il produit des hubs, mais pas les groupes d'amis serrés qui forment les communautés.
+
+**Le réseau se range tout seul.** Pour dessiner le réseau, on applique une règle physique simple : chaque arête est un **ressort** qui rapproche ses deux sommets, et tous les sommets se **repoussent** comme des aimants. On place d'abord les 34 membres au hasard :
 
 ![ite1hasard](/6.%20Experimentations/experimentations_reseaux/ite1hasard.png)
 
-*Figure C - Répartition en hasard des groupes (une seule itération)*
+*Figure C : Membres placés au hasard (une seule itération) : aucune structure visible.*
 
 ![ite40hasard](/6.%20Experimentations/experimentations_reseaux/ite40hasard.png)
 
-*Figure D - Répétition du rangement*
+*Figure D : Après 40 itérations, les amis se sont rapprochés.*
 
-![iteFinale4groups](/6.%20Experimentations/experimentations_reseaux/iteFinale4groups.png)
-
-*Figure E - Comparaison de la réalite avec Louvain*
-
-On voit deux groupes dans la réalité, le groupe de Monsieur 0 et le groupe de Monsieur 33 (qui sont les deux représentants)
-
-Mais pour Louvain, en prenant en compte l'impact des relations on retrouve 4 groupes : les 2 groupes "radicaux" de Monsieur 0 et 33 puis deux autres groupes plus partagés ou même externe au problème.
+Au bout de quelques dizaines d'étapes, deux camps apparaissent autour des deux leaders. Le dessin ne connaît pas l'histoire du club : il retrouve la scission uniquement à partir des amitiés.
 
 <a id="s6-4"></a>
-### 6.4 Intérêt de Louvain
+### 6.4 Détection des communautés avec Louvain
 
-![Deux triangles](/6.%20Experimentations/experimentations_reseaux/fig0c_deux_triangles.png)
-
-*Figure F - Deux triangles reliés par un pont (m = 7 arêtes)*
-
-**Modularité.** Pour chaque communauté c, on note L_c son nombre d'arêtes internes et d_c la somme des degrés de ses sommets :
+**Rappel sur la modularité.** Pour chaque communauté c, on note L_c son nombre d'arêtes internes et d_c la somme des degrés de ses sommets :
 
 $$
 Q = \sum_{c}\left[\frac{L_c}{m} - \left(\frac{d_c}{2m}\right)^2\right]
 $$
 
-Maintenant l'avantage de Louvain est dans la possibilité d'affiner un réseau :
+Q compare les liens qui restent à l'intérieur des groupes à ce qu'on attendrait au hasard. En pratique, au-delà de 0,3, on considère que la structure en groupes est nette.
+
+![Deux triangles](/6.%20Experimentations/experimentations_reseaux/fig0c_deux_triangles.png)
+
+*Figure E : Deux triangles reliés par un pont (m = 7 arêtes).*
+
+Sur cet exemple, chaque triangle a 3 arêtes internes et une somme des degrés de 7, d'où Q = 2 × (3/7 − (7/14)²) ≈ 0,36.
+
+On applique ensuite Louvain avec une graine fixée, pour que le résultat soit reproductible :
+
+```python
+communautes = nx.community.louvain_communities(G, seed=42)
+```
+
+**Club de karaté.** Louvain trouve **4 communautés (Q = 0,43)**, soit plus que les 2 camps réels. Chacune reste pourtant d'un seul côté de la scission : ce sont des sous-groupes des deux camps. Un seul membre est mal classé, le sommet 8, qui est ami avec les deux camps.
+
+![iteFinale4groups](/6.%20Experimentations/experimentations_reseaux/iteFinale4groups.png)
+
+*Figure F : La scission réelle comparée aux 4 communautés de Louvain.*
+
+**Le paramètre de résolution.** Louvain dispose d'un réglage qui fixe la taille des groupes : plus la résolution est petite, plus les groupes sont gros.
+
+| Résolution | Communautés | Q |
+|---:|---:|---:|
+| 0,5 | 2 | 0,40 |
+| 1,0 | 4 | 0,43 |
+| 2,0 | 7 | 0,34 |
+
+*Tab. 5 : Effet de la résolution sur le club de karaté.*
+
+À 0,5, Louvain retrouve exactement les deux camps réels, au même sommet 8 près. Le meilleur Q (0,43) ne correspond donc pas au découpage historique : maximiser Q donne une partition plausible, pas forcément la « vraie ».
 
 ![iteFinale2groups](/6.%20Experimentations/experimentations_reseaux/iteFinale2groups.png)
 
-*Figure G - Un groupe plus "gros", un groupe plus "précis"*
+*Figure G : Avec la résolution à 0,5, Louvain retrouve les deux camps.*
 
----
+**Les Misérables.** Second réseau réel : les 77 personnages du roman de Victor Hugo, reliés quand ils apparaissent dans un même chapitre (254 liens). Louvain trouve **6 communautés (Q = 0,57)**. Ces groupes correspondent aux intrigues du roman :
+
+- Valjean, Marius, Javert et Cosette ;
+- la barricade, autour de Gavroche et Enjolras ;
+- l'évêque Myriel ;
+- les Thénardier et Éponine ;
+- Fantine et Tholomyès ;
+- le procès Champmathieu.
+
+Valjean, le plus gros sommet, se trouve au centre du réseau parce qu'il traverse toutes ces histoires.
+
+![Les Misérables](/6.%20Experimentations/experimentations_reseaux/fig5_miserables_louvain.png)
+
+*Figure H : Communautés trouvées par Louvain sur le réseau des personnages des Misérables.*
+
+**Points de vigilance.** Une valeur de Q seule ne prouve rien : sur un graphe BA, qui n'a aucune communauté par construction, Louvain trouve quand même Q ≈ 0,38. Le résultat dépend aussi de l'ordre de parcours des sommets, d'où la graine fixée. Ces limites sont détaillées dans la partie 7.
+
+</br>
 
 <a id="s7"></a>
 ## 7. Résultats et discussion
