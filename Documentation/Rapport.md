@@ -520,8 +520,33 @@ Maintenant l'avantage de Louvain est dans la possibilité d'affiner un réseau :
 <a id="s8"></a>
 ## 8. Conclusion
 
+Au cours de ce projet, nous avons étudié les propriétés mathématiques des grands réseaux, en particulier leur structure, leur évolution et la manière dont ils peuvent être analysés à l'aide d'outils informatiques.
+
+L'étude du modèle de Barabási-Albert nous a permis de comprendre comment la croissance d'un réseau et le mécanisme d'attachement préférentiel peuvent produire une distribution des degrés suivant une loi de puissance. Nos expérimentations ont confirmé les principales propriétés théoriques du modèle, notamment la présence de hubs et un exposant proche de 3.
+
+Nous avons également étudié la détection de communautés à travers la modularité de Newman et l'algorithme de Louvain. Les expériences réalisées sur le réseau Karate Club ont montré que ces méthodes permettent d'identifier des groupes de sommets fortement connectés. Cependant, les résultats ne correspondent pas toujours exactement à la réalité, ce qui montre l'importance de prendre en compte les limites des algorithmes.
+
+Enfin, la comparaison des différentes bibliothèques nous a permis de constater que le choix de l'outil informatique peut avoir un impact important sur les performances, même lorsque les résultats obtenus sont similaires.
+
+Pour conclure, ce projet nous a permis de mieux comprendre les mécanismes qui organisent les grands réseaux et de mettre en pratique plusieurs notions mathématiques. Il montre également que l'analyse des réseaux nécessite de combiner les modèles théoriques, les expérimentations et une interprétation critique des résultats.
 ---
 
 <a id="s9"></a>
 ## 9. Bibliographie
+
+1. Barabási, A.-L. et Albert, R. (1999). *Emergence of Scaling in Random Networks*. Science, 286(5439), 509–512.
+
+2. Newman, M. E. J. (2006). *Modularity and Community Structure in Networks*. Proceedings of the National Academy of Sciences, 103(23), 8577–8582.
+
+3. Blondel, V. D., Guillaume, J.-L., Lambiotte, R. et Lefebvre, E. (2008). *Fast unfolding of communities in large networks*. Journal of Statistical Mechanics: Theory and Experiment.
+
+4. Zachary, W. W. (1977). *An Information Flow Model for Conflict and Fission in Small Groups*. Journal of Anthropological Research, 33(4), 452–473.
+
+5. NetworkX Documentation : https://networkx.org/documentation/stable/
+
+6. igraph Documentation : https://igraph.org/python/
+
+7. scikit-network Documentation : https://scikit-network.readthedocs.io/
+
+8. Gephi Documentation : https://docs.gephi.org/
 
