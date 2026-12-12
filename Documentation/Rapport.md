@@ -529,6 +529,8 @@ Nous avons également étudié la détection de communautés à travers la modul
 Enfin, la comparaison des différentes bibliothèques nous a permis de constater que le choix de l'outil informatique peut avoir un impact important sur les performances, même lorsque les résultats obtenus sont similaires.
 
 Pour conclure, ce projet nous a permis de mieux comprendre les mécanismes qui organisent les grands réseaux et de mettre en pratique plusieurs notions mathématiques. Il montre également que l'analyse des réseaux nécessite de combiner les modèles théoriques, les expérimentations et une interprétation critique des résultats.
+
+
 ---
 
 <a id="s9"></a>
