@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tirage au sort · réseau de la salle</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <header class="top">
+    <h1>Tirage au sort · réseau de la salle</h1>
+    <nav><a href="/graphe">Voir le graphe</a></nav>
+  </header>
+
+  <main class="narrow">
+    <section class="card" id="intro">
+      <h2>Le principe</h2>
+      <p>Chaque participant devient un sommet du réseau. En tirant au sort, tu te relies à un participant
+        qui a déjà tiré. Plus un participant a de liens, plus il a de tickets dans l'urne :
+        c'est l'<b>attachement préférentiel</b> de Barabási–Albert. Le sommet <b>1</b> est le point de départ.</p>
+      <p class="muted small">Ton identifiant de visiteur : <code id="vid"></code></p>
+    </section>
+
+    <section class="card" id="drawCard">
+      <div class="row" style="justify-content:space-between;margin-bottom:.75rem">
+        <span id="status" class="status">Chargement…</span>
+      </div>
+      <button id="drawBtn" class="big blue" disabled>Faire mon tirage</button>
+      <p id="drawMsg" class="muted small" style="margin:.75rem 0 0"></p>
+    </section>
+
+    <section class="card" id="resultCard" hidden>
+      <h2 style="text-align:center">Ton numéro, à garder</h2>
+      <div class="number-square">
+        <div>
+          <div class="label">sommet</div>
+          <div class="value" id="myNumber">–</div>
+        </div>
+      </div>
+      <div id="links"></div>
+      <p class="muted small">Note ce numéro : à la fin, le graphe montrera si tu es le sommet central de ta communauté.</p>
+      <a id="seeMe" class="btn blue" href="/graphe" style="display:block;text-align:center;text-decoration:none">Me trouver dans le graphe</a>
+    </section>
+  </main>
+
+  <script type="module">
+    import { api, visitorId, pct } from "/js/common.js";
+
+    const id = visitorId();
+    const $ = (s) => document.getElementById(s);
+    $("vid").textContent = id.slice(0, 8);
+
+    function showResult(me) {
+      $("drawCard").hidden = true;
+      $("resultCard").hidden = false;
+      $("myNumber").textContent = me.number;
+      $("seeMe").href = "/graphe?me=" + me.number;
+      const choices = me.draw?.choices || [];
+      $("links").innerHTML = choices.map((c) => {
+        const first = c.totalTickets === 1 && c.target === 1 && c.tickets === 1;
+        return `<p>Relié au sommet <b>${c.target}</b>` +
+          (first
+            ? ` : tu es le premier, tu te relies forcément au point de départ.`
+            : ` : il avait <b>${c.tickets}</b> ticket${c.tickets > 1 ? "s" : ""} sur ${c.totalTickets} (${pct(c.tickets, c.totalTickets)} de chances).`) +
+          `</p>`;
+      }).join("");
+    }
+
+    function setStatus(open) {
+      $("status").className = "status " + (open ? "on" : "off");
+      $("status").textContent = open ? "Tirages ouverts" : "Tirages fermés";
+      $("drawBtn").disabled = !open;
+      $("drawMsg").textContent = open ? "" : "Attends que l'animateur lance les tirages. La page se met à jour seule.";
+    }
+
+    let done = false;
+    async function refresh() {
+      if (done) return;
+      try {
+        const r = await api("/api/me?visitor=" + encodeURIComponent(id));
+        if (r.me) {
+          done = true;
+          showResult(r.me);
+        } else setStatus(r.open);
+      } catch (e) {
+        $("drawMsg").textContent = e.message;
+      }
+    }
+
+    $("drawBtn").addEventListener("click", async () => {
+      $("drawBtn").disabled = true;
+      $("drawMsg").textContent = "Tirage en cours…";
+      try {
+        const r = await api("/api/draw", { visitor: id });
+        done = true;
+        showResult(r);
+      } catch (e) {
+        $("drawMsg").textContent = e.message;
+        if (e.data?.closed) setStatus(false);
+        else $("drawBtn").disabled = false;
+      }
+    });
+
+    refresh();
+    setInterval(refresh, 4000);
+  </script>
+</body>
+</html>

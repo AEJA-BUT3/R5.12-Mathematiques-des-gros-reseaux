@@ -1,0 +1,17 @@
+{
+  "name": "tirage-reseau",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Jeu du tirage au sort (attachement préférentiel) : chaque visiteur se relie à un sommet existant, puis on détecte les communautés avec Louvain.",
+  "type": "module",
+  "scripts": {
+    "dev": "node dev-server.js",
+    "test": "node test/louvain.test.js && node test/store.test.js"
+  },
+  "dependencies": {
+    "@upstash/redis": "^1.34.0"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

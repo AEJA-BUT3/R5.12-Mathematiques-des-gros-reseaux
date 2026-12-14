@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Graphe des communautés · tirage au sort</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <header class="top">
+    <h1>Graphe des communautés</h1>
+    <nav><a href="/">Tirage</a></nav>
+  </header>
+  <main>
+    <section class="card">
+      <div class="row">
+        <label for="num"><b>Ton numéro :</b></label>
+        <input id="num" type="number" min="1" inputmode="numeric" style="width:8rem">
+        <button id="check" class="blue">Suis-je un sommet central ?</button>
+        <span id="status" class="status" style="margin-left:auto">…</span>
+      </div>
+      <div id="verdict"></div>
+    </section>
+    <div id="panel"></div>
+    <p class="muted small">Couleurs : communautés trouvées par l'algorithme de Louvain. Taille : degré du sommet.
+      Mise à jour automatique toutes les 3 secondes.</p>
+  </main>
+
+  <script type="module">
+    import { api } from "/js/common.js";
+    import { mountPanel } from "/js/panel.js";
+
+    const params = new URLSearchParams(location.search);
+    const me = Number(params.get("me")) || null;
+    const panel = mountPanel(document.getElementById("panel"), { highlight: me });
+    const $ = (s) => document.getElementById(s);
+    if (me) $("num").value = me;
+
+    function verdict() {
+      const n = Number($("num").value);
+      const d = panel.data;
+      if (!n || !d) return;
+      panel.view.setHighlight(n);
+      if (n > d.nodes.length) {
+        $("verdict").innerHTML = `<div class="verdict no">Le sommet ${n} n'existe pas encore.</div>`;
+        return;
+      }
+      const c = d.membership.get(n);
+      const head = d.heads[c];
+      $("verdict").innerHTML = head === n
+        ? `<div class="verdict yes">Oui : le sommet ${n} est le sommet central de la communauté ${c + 1} (degré ${d.degree.get(n)}).</div>`
+        : `<div class="verdict no">Non : le sommet ${n} (degré ${d.degree.get(n)}) est dans la communauté ${c + 1}, dont le sommet central est ${head} (degré ${d.degree.get(head)}).</div>`;
+    }
+    $("check").addEventListener("click", verdict);
+    $("num").addEventListener("keydown", (e) => e.key === "Enter" && verdict());
+
+    async function refresh() {
+      try {
+        const s = await api("/api/state");
+        panel.update(s);
+        $("status").className = "status " + (s.open ? "on" : "off");
+        $("status").textContent = s.open ? "Tirages ouverts" : "Tirages fermés";
+        if ($("verdict").innerHTML) verdict();
+        else if (me) verdict();
+      } catch (e) {
+        $("status").textContent = e.message;
+      }
+    }
+    refresh();
+    setInterval(refresh, 3000);
+  </script>
+</body>
+</html>

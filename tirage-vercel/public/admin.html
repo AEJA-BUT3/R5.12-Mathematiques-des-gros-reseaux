@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Admin · tirage au sort</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <header class="top">
+    <h1>Panneau administrateur</h1>
+    <nav><a href="/" target="_blank">Page visiteur</a><a href="/graphe" target="_blank">Graphe plein écran</a></nav>
+  </header>
+
+  <main>
+    <section class="card" id="login">
+      <h2>Connexion</h2>
+      <div class="row">
+        <input id="pwd" type="password" placeholder="Mot de passe admin" autocomplete="current-password">
+        <button id="loginBtn">Entrer</button>
+      </div>
+      <p id="loginMsg" class="muted small"></p>
+    </section>
+
+    <div id="dashboard" hidden>
+      <div id="warn"></div>
+      <section class="card">
+        <div class="row" style="justify-content:space-between">
+          <div class="row">
+            <span id="status" class="status">…</span>
+            <span class="muted small" id="storage"></span>
+          </div>
+          <div class="row">
+            <button id="openBtn" class="teal">Lancer les tirages</button>
+            <button id="closeBtn" class="coral">Arrêter les tirages</button>
+          </div>
+        </div>
+        <hr style="border:0;border-top:1px solid var(--line);margin:1rem 0">
+        <div class="row">
+          <label for="seedN"><b>Ajouter</b></label>
+          <input id="seedN" type="number" min="1" max="200" value="20" style="width:6rem">
+          <span>participants simulés</span>
+          <button id="seedBtn" class="blue">Ajouter</button>
+          <span style="flex:1"></span>
+          <label for="mSel">Liens par nouveau sommet (m)</label>
+          <select id="mSel"><option>1</option><option>2</option><option>3</option></select>
+          <button id="resetBtn" class="ghost">Reset</button>
+        </div>
+        <p class="muted small" style="margin-bottom:0">Les participants simulés suivent la même règle de tirage (attachement préférentiel).
+          Le reset efface tous les tirages ; il ne reste que le sommet 1. Avec m = 1 le graphe est un arbre ;
+          m = 2 ou 3 crée des cycles et des communautés plus nettes.</p>
+        <p id="msg" class="small"></p>
+      </section>
+
+      <div id="panel"></div>
+
+      <section class="card">
+        <h2>Derniers tirages</h2>
+        <table class="draws">
+          <thead><tr><th>Sommet</th><th>Relié à</th><th>Probabilité</th><th></th></tr></thead>
+          <tbody id="draws"></tbody>
+        </table>
+      </section>
+    </div>
+  </main>
+
+  <script type="module">
+    import { api, pct } from "/js/common.js";
+    import { mountPanel } from "/js/panel.js";
+
+    const $ = (s) => document.getElementById(s);
+    let password = sessionStorage.getItem("tirage-admin") || "";
+    let panel = null;
+
+    async function admin(action, extra = {}) {
+      $("msg").textContent = "";
+      try {
+        const r = await api("/api/admin", { password, action, ...extra });
+        render(r.state);
+        if (r.defaultPassword) {
+          $("warn").innerHTML = `<div class="alert" style="margin-bottom:1rem">Mot de passe par défaut « admin » :
+            définis la variable d'environnement <code>ADMIN_PASSWORD</code> sur Vercel.</div>`;
+        }
+        return r;
+      } catch (e) {
+        if (e.status === 401) {
+          sessionStorage.removeItem("tirage-admin");
+          $("dashboard").hidden = true;
+          $("login").hidden = false;
+          $("loginMsg").textContent = e.message;
+        } else $("msg").textContent = e.message;
+        throw e;
+      }
+    }
+
+    function render(s) {
+      panel.update(s);
+      $("status").className = "status " + (s.open ? "on" : "off");
+      $("status").textContent = s.open ? "Tirages ouverts" : "Tirages fermés";
+      $("openBtn").disabled = s.open;
+      $("closeBtn").disabled = !s.open;
+      $("mSel").value = String(s.m);
+      $("storage").textContent = s.storage === "memoire"
+        ? "Stockage : mémoire locale (non partagé, branche Upstash Redis en production)"
+        : `${s.participants} participant(s) dont ${s.simulated.length} simulé(s)`;
+      $("draws").innerHTML = s.recentDraws.map((d) => `<tr>
+        <td><b>${d.number}</b></td>
+        <td>${d.targets.join(", ")}</td>
+        <td>${(d.choices || []).map((c) => `${c.tickets}/${c.totalTickets} (${pct(c.tickets, c.totalTickets)})`).join(" · ")}</td>
+        <td>${d.simulated ? '<span class="tag">simulé</span>' : ""}</td></tr>`).join("");
+    }
+
+    async function login() {
+      password = $("pwd").value || password;
+      try {
+        if (!panel) {
+          $("dashboard").hidden = false;
+          panel = mountPanel($("panel"));
+        }
+        await admin("check");
+        sessionStorage.setItem("tirage-admin", password);
+        $("login").hidden = true;
+        $("dashboard").hidden = false;
+      } catch {}
+    }
+
+    $("loginBtn").addEventListener("click", login);
+    $("pwd").addEventListener("keydown", (e) => e.key === "Enter" && login());
+    $("openBtn").addEventListener("click", () => admin("open"));
+    $("closeBtn").addEventListener("click", () => admin("close"));
+    $("seedBtn").addEventListener("click", async () => {
+      const n = Number($("seedN").value) || 10;
+      $("seedBtn").disabled = true;
+      try {
+        const r = await admin("seed", { count: n });
+        $("msg").textContent = `Sommets ${r.result.from} à ${r.result.to} ajoutés.`;
+      } catch {}
+      $("seedBtn").disabled = false;
+    });
+    $("mSel").addEventListener("change", () => admin("setm", { m: Number($("mSel").value) }));
+    $("resetBtn").addEventListener("click", () => {
+      if (confirm("Effacer tous les tirages ? Il ne restera que le sommet 1.")) admin("reset");
+    });
+
+    if (password) login();
+    setInterval(async () => {
+      if (!panel || $("dashboard").hidden) return;
+      try { render(await api("/api/state")); } catch {}
+    }, 3000);
+  </script>
+</body>
+</html>
