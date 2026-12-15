@@ -40,7 +40,7 @@ export function mountPanel(root, { highlight = null } = {}) {
       }
       const c = data.membership.get(id);
       const head = data.heads[c] === id;
-      tooltip.textContent = `Sommet ${id} · degré ${data.degree.get(id)} · communauté ${c + 1}${head ? " · central" : ""}`;
+      tooltip.textContent = `Sommet ${id} (degré ${data.degree.get(id)}), communauté ${c + 1}${head ? ", sommet central" : ""}`;
       const box = q(".graph-box").getBoundingClientRect();
       tooltip.style.left = Math.min(box.width - 220, e.clientX - box.left + 12) + "px";
       tooltip.style.top = e.clientY - box.top + 12 + "px";
@@ -73,7 +73,7 @@ export function mountPanel(root, { highlight = null } = {}) {
       q("[data-kmax]").textContent = Math.max(0, ...data.degree.values());
       q("[data-list]").innerHTML = data.communities
         .map((ids, c) => `<li><span class="swatch" style="background:${colorOf(c)}"></span>
-          <span>Communauté ${c + 1} · ${ids.length} sommet${ids.length > 1 ? "s" : ""} · central : <b>${data.heads[c]}</b></span></li>`)
+          <span>Communauté ${c + 1} : ${ids.length} sommet${ids.length > 1 ? "s" : ""}, sommet central <b>${data.heads[c]}</b></span></li>`)
         .join("");
       return data;
     },

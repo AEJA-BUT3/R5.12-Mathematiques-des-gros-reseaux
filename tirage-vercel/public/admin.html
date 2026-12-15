@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex">
-  <title>Admin · tirage au sort</title>
+  <title>Administration du tirage</title>
   <link rel="icon" href="data:,">
   <link rel="stylesheet" href="/css/style.css">
 </head>
@@ -108,7 +108,7 @@
       $("draws").innerHTML = s.recentDraws.map((d) => `<tr>
         <td><b>${d.number}</b></td>
         <td>${d.targets.join(", ")}</td>
-        <td>${(d.choices || []).map((c) => `${c.tickets}/${c.totalTickets} (${pct(c.tickets, c.totalTickets)})`).join(" · ")}</td>
+        <td>${(d.choices || []).map((c) => `${c.tickets}/${c.totalTickets} (${pct(c.tickets, c.totalTickets)})`).join("<br>")}</td>
         <td>${d.simulated ? '<span class="tag">simulé</span>' : ""}</td></tr>`).join("");
     }
 
